@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>God-Eye Live Tracking Map</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#962ce2",
+                        "accent-gold": "#FFD700",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#1a1121",
+                        "surface-dark": "#281b32",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    keyframes: {
+                        pulse: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: .5 },
+                        },
+                        ping: {
+                            '75%, 100%': { transform: 'scale(2)', opacity: 0 },
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'ping-slow': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(26, 17, 33, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom scrollbar for the panel */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(150, 44, 226, 0.3);
+            border-radius: 4px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(150, 44, 226, 0.6);
+        }
+
+        .map-overlay-gradient {
+            background: linear-gradient(to bottom, rgba(26, 17, 33, 0.8) 0%, rgba(26, 17, 33, 0) 20%, rgba(26, 17, 33, 0) 80%, rgba(26, 17, 33, 0.8) 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark text-white font-display overflow-hidden h-screen w-screen relative">
+    <!-- 1. Background Map Layer -->
+    <div class="absolute inset-0 z-0">
+        <!-- The simulated 3D map background -->
+        <div class="w-full h-full bg-cover bg-center"
+            data-alt="Top down dark 3D city map with night lights and street grids" data-location="Neo Tokyo"
+            style="background-image: url('https://placeholder.pics/svg/300'); filter: contrast(1.2) brightness(0.6);">
+        </div>
+        <!-- Gradient Overlay for readability -->
+        <div class="absolute inset-0 map-overlay-gradient pointer-events-none"></div>
+        <!-- Simulated Glowing Gold Route Overlay (SVG) -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <filter id="glow">
+                    <fegaussianblur result="coloredBlur" stddeviation="2.5"></fegaussianblur>
+                    <femerge>
+                        <femergenode in="coloredBlur"></femergenode>
+                        <femergenode in="SourceGraphic"></femergenode>
+                    </femerge>
+                </filter>
+            </defs>
+            <!-- A path representing the route -->
+            <path class="opacity-80" d="M 400 800 L 480 600 L 800 550 L 950 400" fill="none" filter="url(#glow)"
+                stroke="#FFD700" stroke-dasharray="10 5" stroke-linecap="round" stroke-width="3"></path>
+            <!-- Destination Marker -->
+            <circle cx="950" cy="400" fill="none" filter="url(#glow)" r="8" stroke="#FFD700" stroke-width="2">
+                <animate attributename="r" dur="2s" repeatcount="indefinite" values="8;12;8"></animate>
+                <animate attributename="opacity" dur="2s" repeatcount="indefinite" values="1;0.5;1"></animate>
+            </circle>
+        </svg>
+        <!-- Dynamic Runner Marker (Positioned absolutely based on map) -->
+        <div
+            class="absolute z-20 top-[600px] left-[480px] -translate-x-1/2 -translate-y-1/2 group cursor-pointer transition-transform hover:scale-110">
+            <!-- Pulsing Rings -->
+            <div class="absolute inset-0 rounded-full bg-primary/40 animate-ping-slow"></div>
+            <div class="absolute inset-0 rounded-full bg-primary/20 animate-ping delay-75"></div>
+            <!-- Runner Icon -->
+            <div
+                class="relative flex items-center justify-center size-12 bg-primary rounded-full shadow-[0_0_20px_rgba(150,44,226,0.6)] border-2 border-white/20">
+                <span class="material-symbols-outlined text-white" style="font-size: 24px;">two_wheeler</span>
+            </div>
+            <!-- Floating Label -->
+            <div
+                class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-dark/90 backdrop-blur px-3 py-1 rounded text-xs font-bold whitespace-nowrap border border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity">
+                Jinx • 45km/h
+            </div>
+        </div>
+    </div>
+    <!-- 2. Top Navigation Bar (Glassmorphism Overlay) -->
+    <header
+        class="absolute top-0 left-0 right-0 z-50 px-8 py-4 flex items-center justify-between border-b border-white/5 bg-background-dark/60 backdrop-blur-md">
+        <div class="flex items-center gap-4 cursor-pointer" onclick="window.location.href='index.html'">
+            <div
+                class="size-8 bg-gradient-to-br from-primary to-purple-900 rounded-lg flex items-center justify-center shadow-lg">
+                <span class="material-symbols-outlined text-white text-lg">visibility</span>
+            </div>
+            <div class="flex flex-col">
+                <h2 class="text-white text-lg font-bold leading-none tracking-wide uppercase">God-Eye</h2>
+                <span class="text-xs text-white/50 tracking-widest uppercase mt-0.5">Live Tracking System v2.4</span>
+            </div>
+        </div>
+        <!-- Center Quick Stats -->
+        <div
+            class="hidden md:flex items-center gap-8 bg-surface-dark/40 px-6 py-2 rounded-full border border-white/5 backdrop-blur-sm">
+            <div class="flex items-center gap-2">
+                <span class="size-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-sm font-medium text-white/80">System Online</span>
+            </div>
+            <div class="w-px h-4 bg-white/10"></div>
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-accent-gold text-sm">bolt</span>
+                <span class="text-sm font-medium text-white/80">Active Runners: 12</span>
+            </div>
+            <div class="w-px h-4 bg-white/10"></div>
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-sm">schedule</span>
+                <span class="text-sm font-medium text-white/80">Avg. ETA: 8m</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-4 text-sm font-medium text-white/70">
+                <a class="hover:text-white transition-colors" href="index.html">Dashboard</a>
+                <a class="text-white" href="order_history.html">Active Orders</a>
+                <a class="hover:text-white transition-colors" href="order_history.html">History</a>
+            </div>
+            <button
+                class="flex items-center justify-center size-10 rounded-full bg-surface-dark border border-white/10 hover:bg-primary/20 transition-colors">
+                <span class="material-symbols-outlined text-white text-xl">settings</span>
+            </button>
+            <div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-primary/50 shadow-lg"
+                data-alt="User profile picture showing a person in futuristic attire"
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9G4hnZkOq5XqJELGXlOZOLpd2ewQLUaRuCDnbCwM0GZPNeICX7wvhVcXYVuyNpHfTG99La5sF5voBU55DtbBR44aWpCDXhmLvoQt_XFLxNsbzGp7hAhUthOAYRYXVEKb0_ulwkX4r2TF40Jnit0kGnFhA_GuuY_UrmsZ2sjoC3HkqcYD5Aq_7G0ZmsYO-dBcl-kU2BZHyulbfNeeLXqzJHONwck_pD9ZmKIhTgE-xplBWInYABmOrWcFvXvw9n79KSuy6LMrENMWl');">
+            </div>
+        </div>
+    </header>
+    <!-- 3. Floating Left Logistics Panel -->
+    <div class="absolute top-24 left-6 bottom-6 w-[400px] z-40 flex flex-col gap-4 pointer-events-none">
+        <!-- Make inner contents pointer-events-auto so we can click them -->
+        <!-- Runner Card -->
+        <div class="glass-panel p-5 rounded-xl pointer-events-auto animate-[fadeIn_0.5s_ease-out]">
+            <div class="flex justify-between items-start mb-4">
+                <div class="flex items-center gap-2">
+                    <span
+                        class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-white tracking-wider uppercase">Active</span>
+                    <span class="text-white/50 text-xs">#ORDER-8821</span>
+                </div>
+                <button class="text-white/60 hover:text-white">
+                    <span class="material-symbols-outlined text-lg">more_horiz</span>
+                </button>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-20 h-20 bg-center bg-cover rounded-lg shadow-inner border border-white/10"
+                    data-alt="Profile photo of runner Jinx with neon lighting"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZM7wCPtWtMmRAYEoXg4b0k-NLwc_V0FNJi8nJQ_BvDjq3m_G85m3__K0My1Kdn433ttrktlbY7K23jZcrIQutKt4A7LnJs-K_pp2mGnJtxIY_47RUAUoiQHhozEwTn6bwDtaDLzBZPoLrkSHvEqhDQrZK8VZcCG-EB48qzl4UhA2BiWKukKaSwEk628xJolkJDuZ8ixaqB_z0Uv6FRfa-gDstzu7HMaO62cJOOkHLLn1HbHgvGnf5dZJGsnmCWJdRBUutv9n3wuo7');">
+                </div>
+                <div class="flex flex-col justify-center flex-1">
+                    <h3 class="text-xl font-bold text-white tracking-tight">Runner: Jinx</h3>
+                    <div class="flex items-center gap-1 text-accent-gold text-sm mt-1">
+                        <span class="material-symbols-outlined text-[16px] fill-current">star</span>
+                        <span class="font-bold">4.9</span>
+                        <span class="text-white/40 font-normal ml-1">• Elite Tier</span>
+                    </div>
+                    <p class="text-white/60 text-xs mt-1">Yamaha MT-09 • License XJ-992</p>
+                </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-3 mt-5">
+                <button
+                    class="flex items-center justify-center gap-2 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-sm font-medium">
+                    <span class="material-symbols-outlined text-[18px]">call</span>
+                    Call
+                </button>
+                <button
+                    class="flex items-center justify-center gap-2 h-9 rounded-lg bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20 transition-colors text-sm font-medium">
+                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                    Message
+                </button>
+            </div>
+        </div>
+        <!-- Timeline & Task Feed -->
+        <div class="glass-panel flex-1 rounded-xl p-0 overflow-hidden flex flex-col pointer-events-auto">
+            <div class="p-5 border-b border-white/5 bg-white/5">
+                <h4 class="text-sm font-bold uppercase tracking-wider text-white/80">Logistics Timeline</h4>
+            </div>
+            <div class="flex-1 overflow-y-auto custom-scroll p-5">
+                <div class="relative pl-2">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-[11px] top-2 bottom-0 w-[2px] bg-white/10"></div>
+                    <!-- Completed Item -->
+                    <div class="relative flex gap-4 pb-8 group">
+                        <div
+                            class="relative z-10 flex items-center justify-center size-6 rounded-full bg-green-500/20 border border-green-500 shrink-0 mt-1">
+                            <span class="material-symbols-outlined text-green-500 text-[14px]">check</span>
+                        </div>
+                        <div>
+                            <p class="text-white text-sm font-medium leading-tight">Arrived at Store</p>
+                            <p class="text-white/40 text-xs mt-1">10:42 AM • Location verified</p>
+                        </div>
+                    </div>
+                    <!-- Active Item (Highlighted) -->
+                    <div class="relative flex gap-4 pb-8">
+                        <!-- Progress Line Segment overlay -->
+                        <div
+                            class="absolute left-[11px] top-[-24px] h-[30px] w-[2px] bg-gradient-to-b from-green-500 to-accent-gold">
+                        </div>
+                        <div
+                            class="relative z-10 flex items-center justify-center size-6 rounded-full bg-accent-gold/20 border border-accent-gold shrink-0 mt-1 shadow-[0_0_10px_rgba(255,215,0,0.4)]">
+                            <span class="block size-2 bg-accent-gold rounded-full animate-pulse"></span>
+                        </div>
+                        <div
+                            class="flex-1 p-3 -mt-2 rounded-lg bg-gradient-to-r from-accent-gold/10 to-transparent border-l-2 border-accent-gold">
+                            <div class="flex justify-between items-start">
+                                <p class="text-accent-gold text-sm font-bold leading-tight">Verifying Expiry Date</p>
+                                <span
+                                    class="text-[10px] bg-accent-gold/20 text-accent-gold px-1.5 py-0.5 rounded font-mono">LIVE</span>
+                            </div>
+                            <p class="text-white/60 text-xs mt-1 mb-2">Scanning product batch codes...</p>
+                            <!-- Micro Interaction: Progress Bar -->
+                            <div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-accent-gold w-[65%] animate-[pulse_2s_infinite]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pending Item -->
+                    <div class="relative flex gap-4 pb-8 opacity-50">
+                        <div
+                            class="relative z-10 flex items-center justify-center size-6 rounded-full bg-surface-dark border border-white/20 shrink-0 mt-1">
+                            <span class="material-symbols-outlined text-white text-[14px]">credit_card</span>
+                        </div>
+                        <div>
+                            <p class="text-white text-sm font-medium leading-tight">Payment</p>
+                            <p class="text-white/40 text-xs mt-1">Pending verification</p>
+                        </div>
+                    </div>
+                    <!-- Pending Item -->
+                    <div class="relative flex gap-4 opacity-50">
+                        <div
+                            class="relative z-10 flex items-center justify-center size-6 rounded-full bg-surface-dark border border-white/20 shrink-0 mt-1">
+                            <span class="material-symbols-outlined text-white text-[14px]">flag</span>
+                        </div>
+                        <div>
+                            <p class="text-white text-sm font-medium leading-tight">Delivery to HQ</p>
+                            <p class="text-white/40 text-xs mt-1">Est. 11:15 AM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Stats -->
+            <div class="p-4 bg-surface-dark/50 border-t border-white/5 grid grid-cols-2 gap-4">
+                <div>
+                    <p class="text-white/40 text-xs uppercase tracking-wider">Distance</p>
+                    <p class="text-white font-mono text-lg">2.4 <span class="text-sm text-white/50">km</span></p>
+                </div>
+                <div>
+                    <p class="text-white/40 text-xs uppercase tracking-wider">Est. Arrival</p>
+                    <p class="text-white font-mono text-lg">4 <span class="text-sm text-white/50">mins</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 4. Floating Chat Widget (Bottom Right) -->
+    <div class="absolute bottom-6 right-6 w-80 z-40 flex flex-col gap-2">
+        <!-- Message Bubble (Incoming) -->
+        <div
+            class="glass-panel p-4 rounded-xl rounded-br-none shadow-xl transform transition-all hover:-translate-y-1 animate-[slideInUp_0.4s_ease-out]">
+            <div class="flex items-start gap-3">
+                <div class="bg-center bg-no-repeat bg-cover rounded-full size-8 shrink-0 border border-primary/40"
+                    data-alt="Thumbnail of runner Jinx"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIKey_Z6BV_7k_mkt78R4MY7wjvD-WioReByVFoPUYZeUJPexpr-m6vUE_TO8ZpIi6IoiCW5-5com2w7qt1YUd2rqZ7leWeuLjQj06mj2metlUvIL86nHmtqf0MrJrun0QeYNwSoOriV4vbbiFrUaueXbXQoZdmGAcol11Sye6DFJp5xO4XI6G5FH0qfuNb56lQzeoXU3NV8BXCWKWAuh1rUBNymlQbw6XO6a_YVCf-pSSEohpdLxisvCE96UQq7hulYWzhB0Je3JF');">
+                </div>
+                <div class="flex flex-col gap-1 items-start">
+                    <div class="flex items-center gap-2">
+                        <p class="text-primary text-xs font-bold">Jinx</p>
+                        <span class="text-[10px] text-white/30">Just now</span>
+                    </div>
+                    <p class="text-sm font-normal text-white/90 leading-relaxed">
+                        I found the specific vintage you asked for. Checking the seal now.
+                    </p>
+                    <!-- Image Attachment Preview -->
+                    <div class="mt-2 rounded-lg overflow-hidden border border-white/10 w-full h-24 bg-cover bg-center"
+                        data-alt="Photo of a wine bottle label"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtsXn32uJEY2VbtvqPcVchlToL5zdU5QavnD_9UPqsxzy1UAviPSVw_9XGsONl49SLg40nlrlcx0lgJGoH7Sk6lzodM1oBNf8V0zegs2iPNFY2XCifDbb5AGBO9nIKoJ_FWpP8aM9arAN5XTr2i-TwPQKOdndwtmyXEeax9pSGmuOFQi7HYAxsAL9Y2XYvleoliPK6FBdcMr6nK-WHR5YikLXsrc8sFwWqSvEle2XIqldSHW5LoS3TVE24kvktzLuU_a-jAzKzGYZw'); opacity: 0.8;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Chat Input Area -->
+        <div class="glass-panel p-2 rounded-xl flex items-center gap-2 mt-2">
+            <button class="p-2 text-white/50 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-xl">add_circle</span>
+            </button>
+            <input
+                class="bg-transparent border-none text-white text-sm placeholder:text-white/30 focus:ring-0 flex-1 h-9 px-0"
+                placeholder="Type a message..." type="text" />
+            <button
+                class="flex items-center justify-center size-9 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+                <span class="material-symbols-outlined text-lg">send</span>
+            </button>
+        </div>
+    </div>
+    <!-- Map Controls (Zoom/Pan) - Optional but good for context -->
+    <div class="absolute bottom-8 right-[360px] z-30 flex flex-col gap-2">
+        <button
+            class="glass-panel size-10 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+        </button>
+        <button
+            class="glass-panel size-10 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors">
+            <span class="material-symbols-outlined">remove</span>
+        </button>
+        <button
+            class="glass-panel size-10 flex items-center justify-center rounded-lg text-accent-gold hover:bg-white/10 transition-colors mt-2">
+            <span class="material-symbols-outlined">my_location</span>
+        </button>
+    </div>
+</body>
+
+</html>

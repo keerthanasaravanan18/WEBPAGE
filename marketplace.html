@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Hyper-Local Marketplace</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#962ce2",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#1a1121",
+                        "surface-dark": "#281b32",
+                        "surface-border": "#382546",
+                        "text-secondary": "#b195c6",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .glossy-overlay {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 40%);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden min-h-screen flex flex-col">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-50 w-full bg-background-dark/80 backdrop-blur-md border-b border-surface-border">
+        <div class="px-6 py-3 flex items-center justify-between gap-6">
+            <!-- Brand & Search -->
+            <div class="flex items-center gap-8 flex-1">
+                <div onclick="window.location.href='custom_request.html'"
+                    class="flex items-center gap-3 text-white cursor-pointer group">
+                    <div
+                        class="size-8 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(150,44,226,0.5)]">
+                        <span class="material-symbols-outlined text-white text-[20px]">local_convenience_store</span>
+                    </div>
+                    <h2 class="text-white text-lg font-bold tracking-tight">Concierge</h2>
+                </div>
+                <div class="hidden md:flex flex-1 max-w-md">
+                    <div
+                        class="flex w-full items-center bg-surface-border rounded-lg h-10 group focus-within:ring-1 focus-within:ring-primary/50 transition-all">
+                        <div class="pl-3 flex items-center justify-center text-text-secondary">
+                            <span class="material-symbols-outlined text-[20px]">search</span>
+                        </div>
+                        <input
+                            class="w-full bg-transparent border-none text-white placeholder-text-secondary focus:ring-0 text-sm px-3"
+                            placeholder="Search merchants, items, or zip..." />
+                    </div>
+                </div>
+            </div>
+            <!-- Right Actions -->
+            <div class="flex items-center gap-6">
+                <nav class="hidden lg:flex items-center gap-6">
+                    <a class="text-white text-sm font-medium hover:text-primary transition-colors"
+                        href="index.html">Discover</a>
+                    <a class="text-text-secondary text-sm font-medium hover:text-white transition-colors"
+                        href="order_history.html">Orders</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <button onclick="window.location.href='cart.html'"
+                        class="flex items-center justify-center size-10 rounded-lg bg-surface-border hover:bg-surface-border/80 text-white transition-colors relative">
+                        <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+                        <span
+                            class="absolute top-2 right-2 size-2 bg-primary rounded-full ring-2 ring-background-dark"></span>
+                    </button>
+                    <button onclick="window.location.href='order_history.html'"
+                        class="flex items-center justify-center size-10 rounded-lg bg-surface-border hover:bg-surface-border/80 text-white transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">person</span>
+                    </button>
+                    <div class="size-10 rounded-full bg-cover bg-center border border-surface-border"
+                        data-alt="User profile avatar"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCBv4rbms2MI6ftSmVD54ARNSjTmAi96f_X0CtkV8HTim-XMBmdMzIqPtBOtdZXfToNGnyvXHvDbBhARmI6JSBBPm9ZVWCrngCH6ltNwyQxP20NCTxXonQfvbfoAMt3mT70pZGIwh1Rl4wi16sn4--ES8zz6DJ99inaOuO-h2s01PvM08bb1dX9obmNigsSeP3AqWvXd5-12orqEzmL-FcnzWPuLCXhuxE5JK62401EN5BSg_XriyD82bKsjpYj-sgd4iZcDr-XXUdH");'>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar Filters -->
+        <aside
+            class="hidden md:flex flex-col w-64 border-r border-surface-border bg-background-dark p-6 fixed h-full overflow-y-auto">
+            <div class="mb-8">
+                <h1 class="text-white text-base font-bold mb-1">Filters</h1>
+                <p class="text-text-secondary text-xs">Refine your urban search</p>
+            </div>
+            <div class="space-y-2">
+                <!-- Active Filter -->
+                <button
+                    class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/20 text-primary border border-primary/20 transition-all">
+                    <span class="material-symbols-outlined text-[20px] fill-1">storefront</span>
+                    <span class="text-sm font-semibold">All Merchants</span>
+                </button>
+                <button
+                    class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-border text-text-secondary hover:text-white transition-all group">
+                    <span
+                        class="material-symbols-outlined text-[20px] group-hover:text-green-400 transition-colors">eco</span>
+                    <span class="text-sm font-medium">Organic</span>
+                </button>
+                <button
+                    class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-border text-text-secondary hover:text-white transition-all group">
+                    <span
+                        class="material-symbols-outlined text-[20px] group-hover:text-blue-400 transition-colors">location_on</span>
+                    <span class="text-sm font-medium">Local-Only</span>
+                </button>
+                <button
+                    class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-border text-text-secondary hover:text-white transition-all group">
+                    <span
+                        class="material-symbols-outlined text-[20px] group-hover:text-yellow-400 transition-colors">bolt</span>
+                    <span class="text-sm font-medium">Lightning-Fast</span>
+                </button>
+                <button
+                    class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-border text-text-secondary hover:text-white transition-all group">
+                    <span
+                        class="material-symbols-outlined text-[20px] group-hover:text-red-400 transition-colors">favorite</span>
+                    <span class="text-sm font-medium">Favorites</span>
+                </button>
+            </div>
+            <div class="mt-auto pt-8">
+                <div class="bg-surface-border/50 rounded-xl p-4">
+                    <p class="text-white text-sm font-bold mb-1">Your Location</p>
+                    <div class="flex items-center gap-2 text-primary text-xs mb-3">
+                        <span class="material-symbols-outlined text-[16px]">my_location</span>
+                        <span>SoHo, New York</span>
+                    </div>
+                    <div class="h-24 w-full bg-cover bg-center rounded-lg opacity-80" data-location="New York City map"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBs18SKjwmZDxRdWVvrPwex64xVV3yFBOmZ9vzQonxkLYsBZJ6lwN60owahnlLta7LuUbAVYD6Kj-LWp9EVj2c1p16yBMviAhSXpDCS3u2-VDNclrCYz8fgM2oSk3WqxRym3SEyj7pYSPnhBxKrJ1FFufNgRBXZCEYJDhGpdwDllaA599TIRf3mIAbfV6T4bM39JrXV0tGLmjsX4oAhMocr8pGGGY1WZ-uivlIloMpRB4L-91VWGTKbwLeq2uG2AptYjtSUmVGQkmFj");'>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 md:ml-64 p-6 lg:p-10 pb-20 overflow-x-hidden w-full">
+            <!-- Hero Banner / Promoted -->
+            <div class="relative w-full h-64 rounded-2xl overflow-hidden mb-12 group">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                    data-alt="High end sushi platter dark moody lighting"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDezZbspjIjbIP_mhIBPzBriDq20wv9hiAH7CBGz5aMZnEQ3mbSuSFnNxlXg0QuAgsCl-pPR3RBD7IZAIr7qnqQ3jTES19_QKArsmM6eOvDlgEdWbYAP6M1t6_o4S4ac4_r172WvWCGQA2Fz2oaAHlCSOhScH3qBoBJ0Pe4Xpv7u3P1SMi2epmVeIY3WTjeccTeviO5mE3v-xGeBh9df9lwdXvHnM_w5_dA4GdV4tWl9yYdL9gooJ3KGA905N5fvqpGH_fDT9U9mOWq");'>
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-background-dark/90 via-background-dark/40 to-transparent">
+                </div>
+                <div class="absolute inset-0 glossy-overlay pointer-events-none"></div>
+                <div class="relative z-10 h-full flex flex-col justify-center px-8 md:px-12 max-w-2xl">
+                    <span
+                        class="inline-block py-1 px-3 rounded-full bg-primary/90 text-white text-xs font-bold uppercase tracking-wider mb-4 w-fit">Featured
+                        Spot</span>
+                    <h1 class="text-3xl md:text-5xl font-bold text-white mb-2 tracking-tight">The Midnight Omakase</h1>
+                    <p class="text-text-secondary text-lg mb-6">Experience Tokyo's finest cuts delivered to your door in
+                        under 30 minutes.</p>
+                    <button
+                        class="bg-white text-background-dark hover:bg-gray-100 font-bold py-2.5 px-6 rounded-lg transition-colors w-fit flex items-center gap-2">
+                        <span>Reserve Now</span>
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Horizontal Street Row 1 -->
+            <section class="mb-12">
+                <div class="flex items-center justify-between mb-6 px-1">
+                    <h2 class="text-white text-2xl font-bold tracking-tight">Trending on Your Block</h2>
+                    <div class="flex gap-2">
+                        <button
+                            class="size-8 rounded-full bg-surface-border text-white flex items-center justify-center hover:bg-primary transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                        </button>
+                        <button
+                            class="size-8 rounded-full bg-surface-border text-white flex items-center justify-center hover:bg-primary transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex overflow-x-auto gap-6 pb-4 no-scrollbar -mx-2 px-2 snap-x">
+                    <!-- Card 1 -->
+                    <article
+                        class="min-w-[300px] w-[300px] bg-surface-dark rounded-xl overflow-hidden shadow-lg border border-transparent hover:border-primary/50 transition-all duration-300 group snap-start cursor-pointer">
+                        <div class="relative h-48 w-full overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                data-alt="Artisan bakery sourdough bread"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBaMfTjCmmKHesDl1-XT9cxYhdWOXJwchBqRW5R5s4ad4OvjRe7jPYNRYEZfR5LupXGjnF3H-uImSBczDc705ytprSAfVtYK8JOClv-boGe5ETT4ABvnH2Q0flPzKQu2BWfGDzpihNgHBCxGKHHOT-pFO3NRvDMgPlm6wxK_aEIJ061-0ILIJizBVkBrZjkkyZRWuA9uQpkcvLretf_LwmwWdaceXzTuMmnGjLZZV2W0PyzPuVx3n3vcCC2RBqbICjTqap5J6_Z7JA7");'>
+                            </div>
+                            <div class="absolute inset-0 glossy-overlay"></div>
+                            <div
+                                class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md flex items-center gap-1">
+                                <span class="material-symbols-outlined text-yellow-400 text-[14px] fill-1">star</span>
+                                <span class="text-white text-xs font-bold">4.9</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-white text-lg font-bold truncate">The Modern Pantry</h3>
+                                <div
+                                    class="flex items-center gap-1.5 bg-green-500/10 px-2 py-0.5 rounded text-xs border border-green-500/20">
+                                    <div class="size-1.5 bg-green-500 rounded-full animate-pulse"></div>
+                                    <span class="text-green-400 font-medium">Low Traffic</span>
+                                </div>
+                            </div>
+                            <p class="text-text-secondary text-sm mb-4">Gourmet • 0.4 mi • 10-15 min</p>
+                            <button
+                                class="w-full h-9 bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium text-sm rounded-lg transition-colors flex items-center justify-center gap-2 group/btn"
+                                onclick="window.location.href='custom_request.html'">
+                                <span>Visit Store</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                            </button>
+                        </div>
+                    </article>
+                    <!-- Card 2 -->
+                    <article
+                        class="min-w-[300px] w-[300px] bg-surface-dark rounded-xl overflow-hidden shadow-lg border border-transparent hover:border-primary/50 transition-all duration-300 group snap-start cursor-pointer">
+                        <div class="relative h-48 w-full overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                data-alt="Colorful neon bodega storefront at night"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDDOO8y_HrPqzYw0IbHyEBMHykJFIO6jko1BQONaSYCq9BLaOVmZvv3-nh3XfDAqWS_mkmx5gA-R8QgP1eFYe0dtllHLXb8cBO8pDNv2pOEzMuv6HdxuQvgMXhB2hvARnkc1T47AexTTZ2rnBPY77PT3sm17Wf30LuCW1k_NDMSymI-gJ7fK9nuPu8V-ooAyjYVsIwK2-WLlVM4PfFbb28m0xfNH5avkEU8zGhy-0Os55M_UJxoKXRWn-L8c-zTKuflsKgUS8pgeRlM");'>
+                            </div>
+                            <div class="absolute inset-0 glossy-overlay"></div>
+                            <div
+                                class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md flex items-center gap-1">
+                                <span class="material-symbols-outlined text-yellow-400 text-[14px] fill-1">star</span>
+                                <span class="text-white text-xs font-bold">4.5</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-white text-lg font-bold truncate">Midnight Bodega</h3>
+                                <div
+                                    class="flex items-center gap-1.5 bg-red-500/10 px-2 py-0.5 rounded text-xs border border-red-500/20">
+                                    <div class="size-1.5 bg-red-500 rounded-full animate-pulse"></div>
+                                    <span class="text-red-400 font-medium">Surging</span>
+                                </div>
+                            </div>
+                            <p class="text-text-secondary text-sm mb-4">Essentials • 0.1 mi • 5-10 min</p>
+                            <button
+                                class="w-full h-9 bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium text-sm rounded-lg transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Visit Store</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                            </button>
+                        </div>
+                    </article>
+                    <!-- Card 3 -->
+                    <article
+                        class="min-w-[300px] w-[300px] bg-surface-dark rounded-xl overflow-hidden shadow-lg border border-transparent hover:border-primary/50 transition-all duration-300 group snap-start cursor-pointer">
+                        <div class="relative h-48 w-full overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                data-alt="Fresh green salad with dressing"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtTrRDpThZEnZWrWuWhLwwqEjQk6C0qzj0r18SmofXjLg0R7AYqBiCslYnqIz9sAxjHn8hVyCARw_oEioyx_wvRH0pofL5EcnO0I-GksvXr4kxQZE7nTBb_cw_LQTjbg6pwVDUcxiq6MQcXHU3CDsdQpvvTRiUiRDhvvUL47jqzpO_gvQTWZX1NyQ9OrGxWWu9zN2LNIkUoHuy2LXq1P72mILOLMjAJgiGM0soaYY86ow1NSZqbnUKz3phDrINbUNoAhuZVz3nlzUb");'>
+                            </div>
+                            <div class="absolute inset-0 glossy-overlay"></div>
+                            <div
+                                class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md flex items-center gap-1">
+                                <span class="material-symbols-outlined text-yellow-400 text-[14px] fill-1">star</span>
+                                <span class="text-white text-xs font-bold">4.8</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-white text-lg font-bold truncate">Green &amp; Grain</h3>
+                                <div
+                                    class="flex items-center gap-1.5 bg-yellow-500/10 px-2 py-0.5 rounded text-xs border border-yellow-500/20">
+                                    <div class="size-1.5 bg-yellow-500 rounded-full animate-pulse"></div>
+                                    <span class="text-yellow-400 font-medium">Busy</span>
+                                </div>
+                            </div>
+                            <p class="text-text-secondary text-sm mb-4">Organic • 0.6 mi • 15-20 min</p>
+                            <button
+                                class="w-full h-9 bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium text-sm rounded-lg transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Visit Store</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                            </button>
+                        </div>
+                    </article>
+                    <!-- Card 4 -->
+                    <article
+                        class="min-w-[300px] w-[300px] bg-surface-dark rounded-xl overflow-hidden shadow-lg border border-transparent hover:border-primary/50 transition-all duration-300 group snap-start cursor-pointer">
+                        <div class="relative h-48 w-full overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                data-alt="Gourmet burger with fries"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuChNLjp369my95Dnv0XTfM3jq9MlgNLosru0bgD4POlhsxyAHoRzRoi6kxvq0mxH1p_apsqcJ_meRY9fyGi7I-NLJsqO8329ZIuKg1qPVbCU4ALDvjM-R0icVFD1zgLF3TmTkMIKD8BAzxbdjSghrsADCEcQfOvYSBvSJKolaoezPvaDo3gLzDDCGhu9SBQvY87tGCYj6JmtRCfStRP4fjVJe0RdNgnESWfpsEEx6-gnmnMka29q1wbSsox5rKyqufax9EtX6HggyrI");'>
+                            </div>
+                            <div class="absolute inset-0 glossy-overlay"></div>
+                            <div
+                                class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md flex items-center gap-1">
+                                <span class="material-symbols-outlined text-yellow-400 text-[14px] fill-1">star</span>
+                                <span class="text-white text-xs font-bold">4.7</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-white text-lg font-bold truncate">Burger District</h3>
+                                <div
+                                    class="flex items-center gap-1.5 bg-green-500/10 px-2 py-0.5 rounded text-xs border border-green-500/20">
+                                    <div class="size-1.5 bg-green-500 rounded-full animate-pulse"></div>
+                                    <span class="text-green-400 font-medium">Low Traffic</span>
+                                </div>
+                            </div>
+                            <p class="text-text-secondary text-sm mb-4">Fast Food • 1.2 mi • 20-25 min</p>
+                            <button
+                                class="w-full h-9 bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium text-sm rounded-lg transition-colors flex items-center justify-center gap-2 group/btn">
+                                <span>Visit Store</span>
+                                <span
+                                    class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <!-- Horizontal Street Row 2 -->
+            <section class="mb-8">
+                <div class="flex items-center justify-between mb-6 px-1">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-yellow-400 text-[24px]">bolt</span>
+                        <h2 class="text-white text-2xl font-bold tracking-tight">Lightning-Fast Logistics</h2>
+                    </div>
+                    <a class="text-primary text-sm font-semibold hover:text-white transition-colors" href="#">View
+                        All</a>
+                </div>
+                <div class="flex overflow-x-auto gap-6 pb-4 no-scrollbar -mx-2 px-2 snap-x">
+                    <!-- Wide Card 1 -->
+                    <article
+                        class="min-w-[400px] w-[400px] bg-surface-dark rounded-xl overflow-hidden shadow-lg border border-transparent hover:border-primary/50 transition-all duration-300 group snap-start cursor-pointer flex flex-row">
+                        <div class="w-40 relative overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                data-alt="Smoothie bowl with fresh fruits"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9hOOjZqko-V-ik1nMLRcxONbCk7zzlIefUX9jcSWUYXCdnZBy5GxWKnOU0piURLSjoVSm9GEyro2ECf4Xi0yui_sJuQ3_WQcXeceN4faAYbbup93R5X0fmM9eRBX7pRzqlcy0uhX1dOXQdEaUOa7CWbbu8tOL4RJ4tV6N5j4fN2L7GK7FhIqdskM0842mnvhAOyfbDv5-rB519wf8qKLfv4VWGHQzoyR03Cvwr7wHB6V1J_tFGeyBQxAK2Swv6rqkkg-6xc451dnp");'>
+                            </div>
+                            <div class="absolute inset-0 glossy-overlay"></div>
+                        </div>
+                        <div class="flex-1 p-4 flex flex-col justify-center">
+                            <div class="flex items-center gap-1 mb-1">
+                                <span class="material-symbols-outlined text-primary text-[14px]">bolt</span>
+                                <span class="text-primary text-xs font-bold uppercase">Under 10 min</span>
+                            </div>
+                            <h3 class="text-white text-lg font-bold leading-tight mb-1">Juice Press</h3>
+                            <p class="text-text-secondary text-xs mb-3">Health • 0.2 mi</p>
+                            <div class="flex items-center justify-between mt-auto">
+                                <span class="text-white font-bold text-sm">$4.99 fee</span>
+                                <div
+                                    class="size-8 rounded-full bg-surface-border flex items-center justify-center text-white group-hover:bg-primary transition-colors">
+                                    <span class="material-symbols-outlined text-[16px]">add</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Wide Card 2 -->
+                    <article
+                        class="min-w-[400px] w-[400px] bg-surface-dark rounded-xl overflow-hidden shadow-lg border border-transparent hover:border-primary/50 transition-all duration-300 group snap-start cursor-pointer flex flex-row">
+                        <div class="w-40 relative overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                data-alt="Stack of pharmaceutical boxes"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBx5oB7vZyQ9Q2kJTWvo16qE11Vd7MA4HMx6wKQ28doJEct16GUqa8YYmKJyeJ-czmI4C2AzKohptMCDO_Z-hnA7xH1Gk3qg1L3okG3KwukUVlIFatagpG7VGrFO_GbowwrkxsQzXCfgLTK--7roKzwsGRyFy3aAAVLrpJvokjQ7HnQUx-8oN5s02Ebg11lHMHbDKyFhwtTD_zjLCE4j0IJXLg0SOnN5qlKscSNBickvEUdCZGtKTCOZfPn_wxlL3vIZQ8U4YTneUTK");'>
+                            </div>
+                            <div class="absolute inset-0 glossy-overlay"></div>
+                        </div>
+                        <div class="flex-1 p-4 flex flex-col justify-center">
+                            <div class="flex items-center gap-1 mb-1">
+                                <span class="material-symbols-outlined text-primary text-[14px]">bolt</span>
+                                <span class="text-primary text-xs font-bold uppercase">Under 15 min</span>
+                            </div>
+                            <h3 class="text-white text-lg font-bold leading-tight mb-1">City Pharmacy</h3>
+                            <p class="text-text-secondary text-xs mb-3">Wellness • 0.5 mi</p>
+                            <div class="flex items-center justify-between mt-auto">
+                                <span class="text-white font-bold text-sm">$2.99 fee</span>
+                                <div
+                                    class="size-8 rounded-full bg-surface-border flex items-center justify-center text-white group-hover:bg-primary transition-colors">
+                                    <span class="material-symbols-outlined text-[16px]">add</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Wide Card 3 -->
+                    <article
+                        class="min-w-[400px] w-[400px] bg-surface-dark rounded-xl overflow-hidden shadow-lg border border-transparent hover:border-primary/50 transition-all duration-300 group snap-start cursor-pointer flex flex-row">
+                        <div class="w-40 relative overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                data-alt="Close up of espresso coffee machine portafilter"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByTbrpgC8GPjrzSxhDvPnpiR40t8fX5YxuXhbPvaa1IcmloJk1PJcS8lvkEwd9wy4vlrSnk7Vv0tIPRKjdViWBvmXjyBP8roqTAYoowCkyJn3W0lwNLNi88ToYWovpp5eRGJqt2pAwVC7Nx156clFifygSK_ijqMfDBZW39G4ZsFbH2c1PJI2VUKG586ylGw7sD7kbrnV5lLucUQRM2UfHBpA1MFPzqqUEZWwWTmE81beHxQZAKdHdv54E0zA5d5B2fG5zTwH2rMHN");'>
+                            </div>
+                            <div class="absolute inset-0 glossy-overlay"></div>
+                        </div>
+                        <div class="flex-1 p-4 flex flex-col justify-center">
+                            <div class="flex items-center gap-1 mb-1">
+                                <span class="material-symbols-outlined text-primary text-[14px]">bolt</span>
+                                <span class="text-primary text-xs font-bold uppercase">Under 8 min</span>
+                            </div>
+                            <h3 class="text-white text-lg font-bold leading-tight mb-1">Daily Grind</h3>
+                            <p class="text-text-secondary text-xs mb-3">Cafe • 0.1 mi</p>
+                            <div class="flex items-center justify-between mt-auto">
+                                <span class="text-white font-bold text-sm">$1.99 fee</span>
+                                <div
+                                    class="size-8 rounded-full bg-surface-border flex items-center justify-center text-white group-hover:bg-primary transition-colors">
+                                    <span class="material-symbols-outlined text-[16px]">add</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

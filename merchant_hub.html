@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Merchant Hub - B2B Landing</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Theme Configuration -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#962ce2",
+            "primary-dark": "#7a22b8",
+            "background-light": "#f7f6f8",
+            "background-dark": "#1a1121",
+            "surface-dark": "#281b32",
+            "border-dark": "#503663",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for a sleek look */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1a1121;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #503663;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #962ce2;
+    }
+
+    .glass-panel {
+      background: rgba(40, 27, 50, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(80, 54, 99, 0.5);
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden selection:bg-primary selection:text-white">
+  <div class="relative flex flex-col min-h-screen w-full">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-50 w-full border-b border-border-dark bg-background-dark/90 backdrop-blur-md">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Logo Area -->
+          <a href="index.html" class="flex items-center gap-3">
+            <div
+              class="flex items-center justify-center size-8 rounded bg-gradient-to-br from-primary to-blue-600 text-white">
+              <span class="material-symbols-outlined text-[20px]">hub</span>
+            </div>
+            <span class="text-white text-lg font-bold tracking-tight">Merchant Hub</span>
+          </a>
+          <!-- Desktop Nav -->
+          <div class="hidden md:flex items-center gap-8">
+            <a class="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="#">How it Works</a>
+            <a class="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="#">Pricing</a>
+            <a class="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="#">Success Stories</a>
+            <a class="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="#">Log In</a>
+            <button
+              class="flex cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary hover:bg-primary-dark transition-all text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/25">
+              Start Partnering
+            </button>
+          </div>
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden flex items-center">
+            <button class="text-white p-2">
+              <span class="material-symbols-outlined">menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="flex-grow">
+      <!-- Hero Section -->
+      <section class="relative py-12 lg:py-20 overflow-hidden">
+        <!-- Background decorative glow -->
+        <div
+          class="absolute top-0 right-0 -mr-20 -mt-20 w-[500px] h-[500px] rounded-full bg-primary/20 blur-[100px] pointer-events-none">
+        </div>
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <!-- Hero Content -->
+            <div class="flex flex-col gap-6 relative z-10">
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-dark border border-border-dark w-fit">
+                <span class="size-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-xs font-medium text-gray-300 uppercase tracking-wider">Now expanding in NYC &amp;
+                  LA</span>
+              </div>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight text-white">
+                Empower Your Local Business with <span
+                  class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Hyperlocal
+                  Logistics</span>
+              </h1>
+              <p class="text-lg text-gray-400 max-w-lg leading-relaxed">
+                The modern concierge for the modern merchant. Seamless delivery, instant payouts, and zero headaches.
+                Join the network of premium local suppliers.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-4 mt-2">
+                <button
+                  class="h-12 px-8 rounded-lg bg-primary hover:bg-primary-dark text-white font-bold transition-all shadow-lg shadow-primary/30 flex items-center justify-center gap-2">
+                  Start Partnering
+                  <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                </button>
+                <button
+                  class="h-12 px-8 rounded-lg bg-surface-dark hover:bg-white/10 text-white font-medium border border-border-dark transition-all flex items-center justify-center">
+                  View Demo
+                </button>
+              </div>
+              <div class="pt-6 flex items-center gap-4 text-sm text-gray-500">
+                <div class="flex -space-x-3">
+                  <img alt="User avatar" class="w-8 h-8 rounded-full border-2 border-background-dark"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzTexdgasEs99loqNIF4Wp6jRxLoWCP-eQ5V5OICJ-l6pWDVXDLczQ1kvxgGRPm_wceOncXJu0p_8Xf71juGA0gI6atM63RaUedCtPtvrzMCKbiIcV1m992dwOENJ6I34AmaeZKfUAIfFiHcRo6BnctSzXRBOM8chU5pfbO5XPcg-qG1PZ2He1z-PnkEMBDXD2p7_G0XyFHiPGVz_xxXSJwlXqtioFKVSyy42do88wizIRUhSlo3mPGFCYUIJKOD9AQ5uPXHJB8FvM" />
+                  <img alt="User avatar" class="w-8 h-8 rounded-full border-2 border-background-dark"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDradsdf1CkcpI0r5aed4YSMWHfmVn1OpmILED1JDyDwQScKCVuHbTzQuFMS8_x4OfX0GAfZcErJtabLuJpfbJRdY5y3QP6O_46PFWBvwhzPO8ceBMtiV_sOlW7A9pW351MKRu9n2tCKPX50If-n1u1KLbFeiKRKRJ_ThZHPE2zEQHJij7rGSRspujXEfRN4JPJT8oX6voaSPQ-FMnDHdbOpFdkgm_bIKsKLZz0vyLPst8u2wS_FGJde0U6Er4MgaQMHk2yTqzbndbB" />
+                  <img alt="User avatar" class="w-8 h-8 rounded-full border-2 border-background-dark"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfhGb88QXV8_toUlOt9JpNVv2I7TZ7OWLyh8yr70x_zIi1JwmazQEexbEuC1w4N85KZKlJ2Uw7Ht9ZVzUtc5u4zSfo31VRq-0FSxXD2js_9WlnY_4X9LU8HxeJBrzlHcWLdCl56pJ2puEmXGD54TxxlXaraIh-1VEQyDPWQ-wF9uitVipNa_Vas9hsIcd6bxzWNcbfDkSUtuQWa7Nzqw8nhHQ6yRA_O9bgshmH66ZbH1yjRKTT5T7_fxcbYuhn1OUdYDHAUdSIx7RD" />
+                </div>
+                <p>Trusted by 500+ local merchants</p>
+              </div>
+            </div>
+            <!-- Hero Image / Visual -->
+            <div class="relative w-full aspect-[4/3] lg:aspect-square max-h-[600px]">
+              <!-- Main Image -->
+              <div
+                class="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl border border-border-dark bg-surface-dark">
+                <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent z-10"></div>
+                <div class="w-full h-full bg-cover bg-center"
+                  data-alt="Shop owner analyzing business growth data on a digital tablet in a modern retail store environment"
+                  style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCk5pTfhGhTBQChXhwVU1gmtobs9vcyR6zLIaAdSX8ld2_HNRkFYcOUjRAxSQcHj_hr3gstg3ApEIcYhgpKghQ8wt9ApeYwFjRosbKd-Ia5sgslvMyETQAiC4H8-eQuNe948ra2OuwF2Tlkitg9a4P6fCc8kPqVP1xc-PksOaqOv0owjd4JnjBKWDkE4wP_NqOPlIP_5MruKeSCh9ofM9B6NJxuiEtLJI0dg84R6zu0oOGiauHV4JYlrD8SQBCr8l-_CBsBjBezWIh9");'>
+                </div>
+              </div>
+              <!-- Floating Data Widget -->
+              <div
+                class="absolute bottom-8 left-8 right-8 z-20 glass-panel rounded-xl p-5 shadow-2xl transform translate-y-0 transition-transform hover:-translate-y-1 duration-300">
+                <div class="flex justify-between items-center mb-4">
+                  <div>
+                    <p class="text-xs text-gray-400 uppercase font-semibold">Weekly Revenue</p>
+                    <h3 class="text-2xl font-bold text-white">$12,450.00</h3>
+                  </div>
+                  <div
+                    class="flex items-center gap-1 text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded text-xs font-bold">
+                    <span class="material-symbols-outlined text-[16px]">trending_up</span>
+                    +18.2%
+                  </div>
+                </div>
+                <!-- CSS Chart -->
+                <div class="flex items-end gap-2 h-24 w-full">
+                  <div class="w-full bg-primary/20 rounded-t-sm h-[40%]"></div>
+                  <div class="w-full bg-primary/20 rounded-t-sm h-[65%]"></div>
+                  <div class="w-full bg-primary/20 rounded-t-sm h-[50%]"></div>
+                  <div class="w-full bg-primary/20 rounded-t-sm h-[75%]"></div>
+                  <div class="w-full bg-primary/20 rounded-t-sm h-[60%]"></div>
+                  <div class="w-full bg-primary/20 rounded-t-sm h-[85%]"></div>
+                  <div
+                    class="w-full bg-gradient-to-t from-primary to-blue-500 rounded-t-sm h-[95%] shadow-[0_0_15px_rgba(150,44,226,0.5)]">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Stats Section -->
+      <section class="py-10 border-y border-border-dark bg-background-dark/50">
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="flex flex-col gap-1 p-4 rounded-lg hover:bg-surface-dark transition-colors">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-primary">monitoring</span>
+                <span class="text-sm text-gray-400">Avg. Revenue Uplift</span>
+              </div>
+              <span class="text-3xl font-bold text-white">35%</span>
+              <span class="text-xs text-emerald-500 font-medium">Within 3 months</span>
+            </div>
+            <div class="flex flex-col gap-1 p-4 rounded-lg hover:bg-surface-dark transition-colors">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-primary">schedule</span>
+                <span class="text-sm text-gray-400">Delivery Speed</span>
+              </div>
+              <span class="text-3xl font-bold text-white">&lt; 45m</span>
+              <span class="text-xs text-gray-500 font-medium">Hyperlocal radius</span>
+            </div>
+            <div class="flex flex-col gap-1 p-4 rounded-lg hover:bg-surface-dark transition-colors">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-primary">handshake</span>
+                <span class="text-sm text-gray-400">Partner Retention</span>
+              </div>
+              <span class="text-3xl font-bold text-white">98%</span>
+              <span class="text-xs text-emerald-500 font-medium">Year over year</span>
+            </div>
+            <div class="flex flex-col gap-1 p-4 rounded-lg hover:bg-surface-dark transition-colors">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-primary">map</span>
+                <span class="text-sm text-gray-400">Neighborhood Coverage</span>
+              </div>
+              <span class="text-3xl font-bold text-white">15 mi</span>
+              <span class="text-xs text-emerald-500 font-medium">+5% this month</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Feature Section (Why Partner With Us) -->
+      <section class="py-20 lg:py-28 relative">
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row gap-12 lg:gap-20">
+            <!-- Left: Header & Description -->
+            <div class="md:w-1/3 flex flex-col justify-center">
+              <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6 leading-tight">
+                Streamlined Operations for the Modern Merchant
+              </h2>
+              <p class="text-gray-400 mb-8 leading-relaxed">
+                Designed for the modern urban merchant, our platform removes friction so you can focus on your craft. We
+                handle the logistics; you handle the quality.
+              </p>
+              <a class="text-primary font-bold hover:text-white transition-colors flex items-center gap-2 group"
+                href="#">
+                Explore Platform Features
+                <span
+                  class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+              </a>
+            </div>
+            <!-- Right: Feature Cards Grid -->
+            <div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Card 1 -->
+              <div
+                class="p-6 rounded-xl border border-border-dark bg-surface-dark/50 hover:bg-surface-dark hover:border-primary/50 transition-all duration-300 group">
+                <div
+                  class="size-12 rounded-lg bg-surface-dark border border-border-dark flex items-center justify-center mb-4 group-hover:bg-primary/20 group-hover:border-primary/50 transition-colors">
+                  <span class="material-symbols-outlined text-white group-hover:text-primary">settings_suggest</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Zero Tech Setup</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                  Plug into our network instantly. No hardware required to start receiving orders. We integrate with
+                  your existing POS.
+                </p>
+              </div>
+              <!-- Card 2 -->
+              <div
+                class="p-6 rounded-xl border border-border-dark bg-surface-dark/50 hover:bg-surface-dark hover:border-primary/50 transition-all duration-300 group">
+                <div
+                  class="size-12 rounded-lg bg-surface-dark border border-border-dark flex items-center justify-center mb-4 group-hover:bg-primary/20 group-hover:border-primary/50 transition-colors">
+                  <span class="material-symbols-outlined text-white group-hover:text-primary">payments</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Instant Payouts</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                  Cash flow matters. Get paid the moment delivery is confirmed by our concierge network. No net-30
+                  delays.
+                </p>
+              </div>
+              <!-- Card 3 -->
+              <div
+                class="p-6 rounded-xl border border-border-dark bg-surface-dark/50 hover:bg-surface-dark hover:border-primary/50 transition-all duration-300 group sm:col-span-2">
+                <div
+                  class="size-12 rounded-lg bg-surface-dark border border-border-dark flex items-center justify-center mb-4 group-hover:bg-primary/20 group-hover:border-primary/50 transition-colors">
+                  <span class="material-symbols-outlined text-white group-hover:text-primary">storefront</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Local Reach</h3>
+                <p class="text-gray-400 text-sm leading-relaxed max-w-prose">
+                  Expand your neighborhood. We connect you to premium local clients immediately, increasing your
+                  visibility without ad spend.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Testimonials / Social Proof -->
+      <section class="py-20 bg-surface-dark border-t border-border-dark">
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-white">Merchant Success Stories</h2>
+            <p class="text-gray-400 mt-2">Hear from the neighborhood's best.</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Review 1 -->
+            <div class="glass-panel p-8 rounded-xl relative">
+              <span
+                class="material-symbols-outlined text-primary/30 text-6xl absolute top-4 left-4 -z-10">format_quote</span>
+              <p class="text-gray-300 mb-6 relative z-10">"Merchant Hub transformed how we handle corporate catering.
+                The reliability of the concierge fleet is unmatched in the city."</p>
+              <div class="flex items-center gap-4">
+                <div class="size-10 rounded-full bg-gray-600 overflow-hidden">
+                  <img alt="Sarah Jenkins portrait" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTyxMeEmhvSSDmnujNkCH0xe2WZlvryPG1TK53G5pjWnjbKGNYrB8NmjWXg2oTl_5pmwWZNGL44V9AdcUnCHVQEV1M0XpSrPyzJLxRyQ7ntRBTy0OLirPn7nlwbvBc0lZsZYAjyRvVuAbaMCz694UXH_dQIgJGVYW6gT7PJ96AzZ20aLqetFKfwZErRYlItz2bBWaLG3Va3CKRhy-5CrwOwQufmqgL6WeB_cpJsauuVBT8UFg-nrYbhkcK4gFhXYtvANJTzKi-8Nx6" />
+                </div>
+                <div>
+                  <p class="text-white font-bold text-sm">Sarah Jenkins</p>
+                  <p class="text-primary text-xs">Owner, Bloom &amp; Grind Cafe</p>
+                </div>
+              </div>
+            </div>
+            <!-- Review 2 -->
+            <div class="glass-panel p-8 rounded-xl relative">
+              <span
+                class="material-symbols-outlined text-primary/30 text-6xl absolute top-4 left-4 -z-10">format_quote</span>
+              <p class="text-gray-300 mb-6 relative z-10">"The instant payouts are a game changer for a small business
+                like ours. Cash flow has never been smoother."</p>
+              <div class="flex items-center gap-4">
+                <div class="size-10 rounded-full bg-gray-600 overflow-hidden">
+                  <img alt="Marcus Chen portrait" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiaMlsiMAl1mYicmTxb6NAtVp_GwTn_NGEcvSe-HKCe9AvYhTDSyy_S2DFwpsmhDX1_JnD985_M0xun08o6u7JGgvADPNcC-o2rbJkMn4oB_PHwLpVtTgx4idhXHz6fo-SQmx-252EgwR3xrXTaMvIobums1Jx9-A5R5XNE2oXpbpJTr6LNcgM0hPiSrjluGfDiFnMN0vZ4AwrqBmZ8fPzgKPCERgW9N9AUo7MednIXHZtP3aGSygAvxIFm73IpOkKjaIpCMjNYc7Y" />
+                </div>
+                <div>
+                  <p class="text-white font-bold text-sm">Marcus Chen</p>
+                  <p class="text-primary text-xs">Founder, Urban Greens</p>
+                </div>
+              </div>
+            </div>
+            <!-- Review 3 -->
+            <div class="glass-panel p-8 rounded-xl relative">
+              <span
+                class="material-symbols-outlined text-primary/30 text-6xl absolute top-4 left-4 -z-10">format_quote</span>
+              <p class="text-gray-300 mb-6 relative z-10">"Finally, a logistics partner that reflects the premium
+                quality of our products. The drivers are professional and punctual."</p>
+              <div class="flex items-center gap-4">
+                <div class="size-10 rounded-full bg-gray-600 overflow-hidden">
+                  <img alt="Elena Rodriguez portrait" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYyuH5xAcSbLfO_urvSvhXB1_iby7gduPXGScaWC0ZFn8vLs2OHziuBONqYKBQEEWuRHlZ5CtCQZ1-I4Y-wlGx_WyHYh6PUeEyCj_mcRpt8P5FNLXTXEocUR2_GZjidwUn1vfaqyDGXLRqFHekZpsWhPisNlM6efzFD6e_QE3ulv9BMuFHGUOSHChe_s3MdHxrnio2bRui2BM-9rB5BuPj0AFmN6Af6qkstaQwUE_Gk6qtEUt7baGrJ5zwTJHwgxBNutp3SPKer8ok" />
+                </div>
+                <div>
+                  <p class="text-white font-bold text-sm">Elena Rodriguez</p>
+                  <p class="text-primary text-xs">Manager, The Local Vine</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- CTA Strip -->
+      <section class="relative py-20 overflow-hidden">
+        <div class="absolute inset-0 bg-primary/10"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-background-dark via-transparent to-background-dark"></div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+          <h2 class="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">Ready to Upgrade Your Logistics?
+          </h2>
+          <p class="text-gray-300 mb-8 text-lg">Join the network of high-performing local merchants today.</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              class="w-full sm:w-auto h-14 px-8 rounded-lg bg-gradient-to-r from-primary to-blue-600 hover:from-primary-dark hover:to-blue-700 text-white font-bold text-lg shadow-xl shadow-primary/20 transition-all transform hover:scale-105">
+              Get Started Now
+            </button>
+            <button
+              class="w-full sm:w-auto h-14 px-8 rounded-lg bg-transparent border border-gray-600 hover:bg-white/5 text-white font-bold text-lg transition-all">
+              Contact Sales
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-background-dark border-t border-border-dark pt-16 pb-8">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+          <div class="col-span-2 lg:col-span-2">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="material-symbols-outlined text-primary text-[24px]">hub</span>
+              <span class="text-white text-xl font-bold">Merchant Hub</span>
+            </div>
+            <p class="text-gray-500 text-sm max-w-xs mb-6">
+              Empowering local commerce with next-generation logistics and hyperlocal connectivity.
+            </p>
+            <div class="flex gap-4">
+              <a class="text-gray-400 hover:text-white transition-colors" href="#"><span
+                  class="sr-only">Twitter</span><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                  <path
+                    d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84">
+                  </path>
+                </svg></a>
+              <a class="text-gray-400 hover:text-white transition-colors" href="#"><span
+                  class="sr-only">LinkedIn</span><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z">
+                  </path>
+                </svg></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-4">Product</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Features</a></li>
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Integration</a></li>
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Pricing</a></li>
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">API Docs</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-4">Company</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">About</a></li>
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Careers</a></li>
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Blog</a></li>
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-4">Support</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Help Center</a></li>
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Status</a></li>
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Privacy</a></li>
+              <li><a class="text-gray-400 hover:text-primary transition-colors" href="#">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-border-dark pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-gray-600 text-xs">© 2024 Merchant Hub Inc. All rights reserved.</p>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-gray-500 text-xs">Systems Operational</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>

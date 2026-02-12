@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Pulse - The Pulse of the City</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#962ce2",
+                        "primary-glow": "#bc62f5",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#0f0a13", // Deep Obsidian
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "accent-mint": "#6bf5c4"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px rgba(150, 44, 226, 0.4)",
+                        "glow-strong": "0 0 40px rgba(150, 44, 226, 0.6)",
+                    },
+                    backgroundImage: {
+                        "gradient-obsidian": "linear-gradient(to bottom, #0f0a13 0%, #1a1121 100%)",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f0a13;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #382546;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #503663;
+        }
+
+        .glass-card {
+            background: rgba(26, 17, 33, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-pin {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #962ce2;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #962ce2, 0 0 20px #962ce2;
+            z-index: 10;
+        }
+
+        .map-pin::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 24px;
+            border: 1px solid rgba(150, 44, 226, 0.5);
+            border-radius: 50%;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                width: 12px;
+                height: 12px;
+                opacity: 1;
+            }
+
+            100% {
+                width: 40px;
+                height: 40px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-dark text-white font-display overflow-x-hidden antialiased selection:bg-primary selection:text-white">
+    <div class="relative min-h-screen flex flex-col w-full">
+        <!-- Top Navigation -->
+        <header
+            class="fixed top-0 left-0 right-0 z-50 border-b border-glass-border bg-background-dark/80 backdrop-blur-md transition-all duration-300">
+            <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center justify-center size-8 text-primary">
+                        <span class="material-symbols-outlined text-3xl">hub</span>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tight text-white">Pulse</h1>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium text-gray-300 hover:text-white transition-colors"
+                        href="tracking.html">Track</a>
+                    <a class="text-sm font-medium text-gray-300 hover:text-white transition-colors"
+                        href="marketplace.html">Services</a>
+                    <a class="text-sm font-medium text-gray-300 hover:text-white transition-colors"
+                        href="custom_request.html">Concierge</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a class="hidden sm:block text-sm font-medium text-gray-300 hover:text-white"
+                        href="order_history.html">My Account</a>
+                    <div class="h-9 w-9 overflow-hidden rounded-full border border-glass-border bg-gray-800"
+                        data-alt="User profile avatar placeholder"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCX9uke_tyNCPha-wx4d8fnAYzW2kEkzlNK8Zn-0Ksvlgc8npqdWY4ivLytvNAo_3T4qYqHLJFvdHs_0Ie5qvFLZzsQKAD7a9_6Iu90GsJF5tBpLCR3ztuV2mQqnhnLjU2anhQWGjsrjvw_GeWh54NBw-5C-2AWFij6dBzOSzHyXvBihv_oCJywX0mSADnj2_ATEpnNHQBK8-ebKSyBDjSEYW_EyZS1nfb04G1L7WGcdK148eENDqyGCxf2OSiSS50gfip6St7nISgk'); background-size: cover; background-position: center;">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="flex-grow pt-16">
+            <!-- Hero Section with 3D Map -->
+            <section class="relative h-[85vh] min-h-[600px] w-full overflow-hidden flex items-center justify-center">
+                <!-- Background Map Image -->
+                <div class="absolute inset-0 z-0">
+                    <div class="w-full h-full bg-cover bg-center opacity-60"
+                        data-alt="Dark 3D translucent isometric city map with glowing streets"
+                        data-location="New York City"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBs18SKjwmZDxRdWVvrPwex64xVV3yFBOmZ9vzQonxkLYsBZJ6lwN60owahnlLta7LuUbAVYD6Kj-LWp9EVj2c1p16yBMviAhSXpDCS3u2-VDNclrCYz8fgM2oSk3WqxRym3SEyj7pYSPnhBxKrJ1FFufNgRBXZCEYJDhGpdwDllaA599TIRf3mIAbfV6T4bM39JrXV0tGLmjsX4oAhMocr8pGGGY1WZ-uivlIloMpRB4L-91VWGTKbwLeq2uG2AptYjtSUmVGQkmFj'); filter: contrast(1.2) brightness(0.6) hue-rotate(250deg) saturate(0.8);">
+                    </div>
+                    <!-- Gradient Overlay for fade at bottom -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent">
+                    </div>
+                </div>
+                <!-- Simulated Live Pins -->
+                <div class="absolute top-1/4 left-1/4 map-pin animate-bounce" style="animation-duration: 3s;"></div>
+                <div class="absolute top-1/3 right-1/3 map-pin animate-bounce"
+                    style="animation-duration: 4s; animation-delay: 1s;"></div>
+                <div class="absolute bottom-1/3 right-1/4 map-pin animate-bounce"
+                    style="animation-duration: 3.5s; animation-delay: 0.5s;"></div>
+                <div class="absolute top-1/2 left-1/3 map-pin animate-bounce" style="animation-duration: 5s;"></div>
+                <!-- Hero Content -->
+                <div
+                    class="relative z-10 w-full max-w-4xl px-4 flex flex-col items-center gap-8 text-center animate-fade-in-up">
+                    <div class="space-y-2">
+                        <h1 class="text-5xl md:text-7xl font-black tracking-tighter text-white drop-shadow-2xl">
+                            The Pulse of the City
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-300 font-light tracking-wide">
+                            What do you need right now?
+                        </p>
+                    </div>
+                    <!-- Glowing Search Bar -->
+                    <div class="w-full max-w-2xl group relative">
+                        <div
+                            class="absolute -inset-1 rounded-xl bg-primary opacity-20 blur-xl transition duration-500 group-hover:opacity-40 group-focus-within:opacity-60 group-focus-within:blur-2xl">
+                        </div>
+                        <div
+                            class="relative flex h-16 w-full items-center overflow-hidden rounded-xl border border-primary/30 bg-[#150f1a]/90 backdrop-blur-xl shadow-glow transition-all duration-300 focus-within:border-primary focus-within:shadow-glow-strong">
+                            <div class="flex h-full w-14 items-center justify-center text-primary-glow">
+                                <span class="material-symbols-outlined text-2xl">search</span>
+                            </div>
+                            <input aria-label="Search"
+                                class="h-full w-full border-none bg-transparent px-2 text-lg text-white placeholder-gray-400 focus:ring-0 focus:outline-none"
+                                placeholder="Search for restaurant, store, or item..." type="text" />
+                            <div class="pr-2">
+                                <button
+                                    class="flex items-center justify-center rounded-lg bg-primary px-6 py-2.5 text-sm font-bold text-white transition-transform hover:scale-105 active:scale-95">
+                                    Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Live Status Chip -->
+                    <div
+                        class="mt-8 flex animate-pulse items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 backdrop-blur-md">
+                        <span class="relative flex h-3 w-3">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-mint opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-accent-mint"></span>
+                        </span>
+                        <span class="text-sm font-medium text-white tracking-wide">1,204 Active Runners Live</span>
+                    </div>
+                </div>
+            </section>
+            <!-- Services Section -->
+            <section class="relative z-20 -mt-20 pb-24 px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto max-w-7xl">
+                    <div class="mb-8 pl-2 border-l-4 border-primary">
+                        <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Concierge Services</h2>
+                        <p class="text-gray-400 text-sm mt-1">Select a category to get started</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Card 1: Instant Grocery -->
+                        <div class="group glass-card rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-glow"
+                            onclick="window.location.href='marketplace.html'">
+                            <div class="relative h-48 w-full overflow-hidden">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-[#1a1121] to-transparent z-10 opacity-80">
+                                </div>
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                                    data-alt="Fresh vegetables and fruits in a modern grocery bag"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3BS4oxpZjvHwZJZpAccNDcS7yUnJBgf3VQ9VMty1TzqM2BAPOsdau9s-3RpI14Le6oUIL5_DX0vQkEH_NtMvx5GR9y1DSjkeK77zrEzYLFy3ssAJYoYfvowRjO7l2iaTpW2lzZ0-dhN8NTq0sErObhXFPJhunqbJUeF-kivUezwzyBrD07z5SesBd1xGq5R1nGiZxqB-ExnVUaTiMYVlZTkkC7A7zuctUkLTNhfnHAcoCUoN7Wy3Mwqc9Rv8K8qQ1d76SeoIRxcQ9');">
+                                </div>
+                                <div
+                                    class="absolute top-3 right-3 z-20 bg-background-dark/80 backdrop-blur rounded-full p-2 text-accent-mint">
+                                    <span class="material-symbols-outlined text-sm font-bold">bolt</span>
+                                </div>
+                            </div>
+                            <div class="p-5 relative z-20">
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-primary-glow transition-colors">
+                                    Instant Grocery</h3>
+                                <p class="text-gray-400 text-sm mb-4">Delivered in 10 mins.</p>
+                                <div
+                                    class="flex items-center text-xs font-semibold text-primary uppercase tracking-wider">
+                                    <span>Shop Now</span>
+                                    <span
+                                        class="material-symbols-outlined text-sm ml-1 transition-transform group-hover:translate-x-1">arrow_forward</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2: Paan & Cravings -->
+                        <div class="group glass-card rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-glow"
+                            onclick="window.location.href='marketplace.html'">
+                            <div class="relative h-48 w-full overflow-hidden">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-[#1a1121] to-transparent z-10 opacity-80">
+                                </div>
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                                    data-alt="Stylized image of snacks and drinks for late night cravings"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDbluYze8Pv14XJpPlFuBY5qtypRn-bref9V6aaQH2f-u-F-yXpFoKjYwLm1A2o7PZw826BC4ofFLMhap1DV7IhuOXsK8D1ASAOTIKZpDPdxK5wicKIrDS9w6lYMa2WU-WKcVgXsqZUF1Xs_NU5TWaa0_m8PgTtIRxnBQGdRxusB32E7D3BEnCpHiY6U6dUGufkdLVXCVCwbkJNQVOWnEWUElUfBCMlaxzr52Q0k8ljmlkwOFOI0cG9RAhigZxOWqkslqjGCdmFlVxt');">
+                                </div>
+                            </div>
+                            <div class="p-5 relative z-20">
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-primary-glow transition-colors">
+                                    Paan &amp; Cravings</h3>
+                                <p class="text-gray-400 text-sm mb-4">Late night essentials.</p>
+                                <div
+                                    class="flex items-center text-xs font-semibold text-primary uppercase tracking-wider">
+                                    <span>Order Now</span>
+                                    <span
+                                        class="material-symbols-outlined text-sm ml-1 transition-transform group-hover:translate-x-1">arrow_forward</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3: Medicine -->
+                        <div class="group glass-card rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-glow"
+                            onclick="window.location.href='marketplace.html'">
+                            <div class="relative h-48 w-full overflow-hidden">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-[#1a1121] to-transparent z-10 opacity-80">
+                                </div>
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                                    data-alt="Abstract medical cross symbol with clean pharmaceutical packaging"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDIAWiPt7qS7Z50Roos_OVNTzxQh9dBxGhKT5RR25B3cPfLNOXuz7IrNw7CbNE0d7_KQGa6UEma073Sgb3JCLu6oGeMLoKP8yy9YAl2LXsKauqluYFEjMMPRZWMZ0Dc4mBmIncRmIdxljrXsFkvTQWJXGVlZLQGdLnI78NEHuCttQ6tV933uZGy25TvlviU5hEF5imDxxzZd_44YkH9f_8HtKy7lP6bopMi6aKm9BEavLrelSS0OG7BQzINgYOAv9YlaEXfhhoU8B48');">
+                                </div>
+                                <div
+                                    class="absolute top-3 right-3 z-20 bg-background-dark/80 backdrop-blur rounded-full p-2 text-white">
+                                    <span class="material-symbols-outlined text-sm">local_pharmacy</span>
+                                </div>
+                            </div>
+                            <div class="p-5 relative z-20">
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-primary-glow transition-colors">
+                                    Medicine</h3>
+                                <p class="text-gray-400 text-sm mb-4">Pharmacy runners on standby.</p>
+                                <div
+                                    class="flex items-center text-xs font-semibold text-primary uppercase tracking-wider">
+                                    <span>Request</span>
+                                    <span
+                                        class="material-symbols-outlined text-sm ml-1 transition-transform group-hover:translate-x-1">arrow_forward</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 4: Custom Runner -->
+                        <div class="group glass-card rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-glow"
+                            onclick="window.location.href='custom_request.html'">
+                            <div class="relative h-48 w-full overflow-hidden">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-[#1a1121] to-transparent z-10 opacity-80">
+                                </div>
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                                    data-alt="Person handing a package to another person, conceptual delivery image"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBPOXDl33ZziLaovJJfq5qkP58At8Cd_IuVGttaX4y3R37S8Bi1kqYF6rAO1YU9uSjiF0j_34IMIqp5d5FFzdqxbQgz85nBQPSxvfPlIFHAFUonqj7Wx4QgbTU9Ha7HVadciMuW2FN26DurEZEpyztOkSsFxe0jo9Z1Sno-MZ_SQQLPJdCsDdlZ1P1xayp-II3vYrmiagXIAFtYLh-BJB3rv8jHHyRvtKIu6NafIJ12tdLqKMURIcT7OjLuCLegOrYWHRHfRM2c3Od-');">
+                                </div>
+                                <div
+                                    class="absolute top-3 right-3 z-20 bg-background-dark/80 backdrop-blur rounded-full p-2 text-white">
+                                    <span class="material-symbols-outlined text-sm">directions_run</span>
+                                </div>
+                            </div>
+                            <div class="p-5 relative z-20">
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-primary-glow transition-colors">
+                                    Custom Runner</h3>
+                                <p class="text-gray-400 text-sm mb-4">Pick up or drop off anything.</p>
+                                <div
+                                    class="flex items-center text-xs font-semibold text-primary uppercase tracking-wider">
+                                    <span>Book Runner</span>
+                                    <span
+                                        class="material-symbols-outlined text-sm ml-1 transition-transform group-hover:translate-x-1">arrow_forward</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="border-t border-glass-border bg-background-dark/50 py-10">
+            <div
+                class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">hub</span>
+                    <span class="text-lg font-bold text-white">Pulse</span>
+                </div>
+                <div class="flex gap-8 text-sm text-gray-500">
+                    <a class="hover:text-white transition-colors" href="#">Support</a>
+                    <a class="hover:text-white transition-colors" href="#">Partners</a>
+                    <a class="hover:text-white transition-colors" href="#">Legal</a>
+                    <a class="hover:text-white transition-colors" href="#">Privacy</a>
+                </div>
+                <p class="text-xs text-gray-600">© 2024 Pulse Concierge. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

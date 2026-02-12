@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Smart Onboarding - Urban Concierge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#962ce2",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#1a1121",
+                        "surface-dark": "#2d2434",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden min-h-screen flex flex-col relative selection:bg-primary/30">
+    <!-- Ambient Background Effects -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div
+            class="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-primary/20 blur-[120px] rounded-full mix-blend-screen opacity-40">
+        </div>
+        <div
+            class="absolute bottom-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-indigo-900/20 blur-[120px] rounded-full mix-blend-screen opacity-30">
+        </div>
+    </div>
+    <!-- Top Navigation -->
+    <header class="relative z-20 flex items-center justify-between px-6 py-6 lg:px-12 w-full max-w-[1440px] mx-auto">
+        <a href="index.html" class="flex items-center gap-3">
+            <div
+                class="flex items-center justify-center size-10 rounded-xl bg-gradient-to-br from-primary to-purple-900 shadow-lg shadow-primary/20 text-white group cursor-pointer hover:scale-105 transition-transform duration-300">
+                <span class="material-symbols-outlined text-[22px]">diamond</span>
+            </div>
+            <h2 class="text-white text-lg font-bold tracking-tight hidden sm:block">Urban Concierge</h2>
+        </a>
+        <button
+            class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/5 text-white/80 hover:text-white text-sm font-semibold transition-all duration-200">
+            <span>Need help?</span>
+            <span class="material-symbols-outlined text-[18px]">support_agent</span>
+        </button>
+    </header>
+    <!-- Main Layout -->
+    <main
+        class="relative z-10 flex-grow flex flex-col items-center justify-center p-6 lg:p-12 w-full max-w-[1000px] mx-auto">
+        <div class="w-full flex flex-col gap-10 lg:gap-14">
+            <!-- Progress Bar -->
+            <div class="flex flex-col gap-3 w-full max-w-md mx-auto lg:mx-0">
+                <div class="flex justify-between items-end">
+                    <span class="text-primary font-bold text-sm tracking-wider uppercase">Step 1 of 3</span>
+                    <span class="text-white/40 text-sm font-medium">Profile Setup</span>
+                </div>
+                <div class="h-2 w-full bg-surface-dark rounded-full overflow-hidden shadow-inner">
+                    <div
+                        class="h-full w-1/3 bg-primary rounded-full shadow-[0_0_15px_rgba(150,44,226,0.6)] relative overflow-hidden">
+                        <div class="absolute inset-0 bg-white/20 w-full h-full animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Header Section -->
+            <div class="flex flex-col gap-4 text-center lg:text-left">
+                <h1
+                    class="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight bg-gradient-to-br from-white via-white to-white/60 bg-clip-text text-transparent">
+                    Tailor your urban experience
+                </h1>
+                <p class="text-lg md:text-xl text-[#b195c6] font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    Select a persona to help us curate your concierge services, deliveries, and local recommendations.
+                </p>
+            </div>
+            <!-- Persona Selector Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-8 w-full">
+                <!-- Option 1: The Busy Professional -->
+                <button
+                    class="group relative flex flex-col gap-0 rounded-3xl bg-surface-dark/50 border border-white/5 p-2 text-left transition-all duration-300 hover:bg-surface-dark hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 outline-none focus:ring-2 focus:ring-primary">
+                    <div
+                        class="relative w-full aspect-[1/1.1] overflow-hidden rounded-2xl bg-gradient-to-b from-[#3b2d4a]/50 to-transparent flex items-center justify-center">
+                        <div
+                            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <!-- Placeholder for 3D Avatar -->
+                        <div class="w-[80%] h-[80%] bg-center bg-contain bg-no-repeat transition-transform duration-500 group-hover:scale-110 group-hover:animate-float"
+                            data-alt="3D avatar illustration of a professional man in a suit floating with geometric shapes"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcBUq5NVZWpxyLez82sjVcx6RWEHAKvuOqRIWfJzpPh_jnHP4cloXarkvKdaN3hTfFtSEYYuCk_qMqMELLkYUWf9nM59soEeQsJIym4j0_uDyjuu6YL-T1eLGoJ21vRlbtFkDTob9muAvAULNSWMegGZ0muSi6Z3kPJMFVEKa7bXbf2tOv1rcC73YmLqC4Fr9XK1Vi0y0WF54sgfs5rCmZSZxoJm8aCeHhjdgGLoScG2HvzauVqHU6R7bRY_L7p3oFGaf02nBAf52p');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col gap-1">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-lg font-bold text-white group-hover:text-primary transition-colors">The
+                                Professional</span>
+                            <div
+                                class="size-6 rounded-full border-2 border-white/20 flex items-center justify-center group-hover:border-primary transition-colors">
+                                <div
+                                    class="size-3 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-sm text-[#b195c6] leading-relaxed">Fast, efficient deliveries for your
+                            workday.</span>
+                    </div>
+                </button>
+                <!-- Option 2: The Socialite (Active State) -->
+                <button
+                    class="group relative flex flex-col gap-0 rounded-3xl bg-surface-dark border border-primary p-2 text-left transition-all duration-300 shadow-2xl shadow-primary/20 -translate-y-2 outline-none">
+                    <div
+                        class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
+                        Most Popular</div>
+                    <div
+                        class="relative w-full aspect-[1/1.1] overflow-hidden rounded-2xl bg-gradient-to-b from-[#503663]/50 to-transparent flex items-center justify-center">
+                        <div
+                            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/20 to-transparent opacity-100">
+                        </div>
+                        <!-- Placeholder for 3D Avatar -->
+                        <div class="w-[80%] h-[80%] bg-center bg-contain bg-no-repeat animate-float"
+                            data-alt="3D avatar illustration of a stylish woman with sunglasses and shopping bags floating"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAd1UMaC8W8zDjKJLTR9iLwnqo3Pm6vaZtkYTB9ed6Ltlc2iQGAGUENIaNaeJWqGCMQXsB059MjQOl2Ygym4rlWc-6LsbApnHuSzwPL5srSVKM2cTWBaGOvwQlB4iCRhZ8JYQ2LRBjUZruMN6MCsgIJq_xKDRpDuBDo4xBQXwGfEnt8kiA1kBfokfLHLmj-g5nREPSFPY0-_tLvG5BFPFk1OQ9a8pAbQHlbL_c8T5EkJRda09WVzy8rOO0QsPBfIOjF4BeZvNGpaP_B');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col gap-1">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-lg font-bold text-primary">The Socialite</span>
+                            <div
+                                class="size-6 rounded-full border-2 border-primary flex items-center justify-center bg-primary text-white">
+                                <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+                            </div>
+                        </div>
+                        <span class="text-sm text-white/90 leading-relaxed">Curated party essentials and gifts.</span>
+                    </div>
+                </button>
+                <!-- Option 3: The Homebody -->
+                <button
+                    class="group relative flex flex-col gap-0 rounded-3xl bg-surface-dark/50 border border-white/5 p-2 text-left transition-all duration-300 hover:bg-surface-dark hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 outline-none focus:ring-2 focus:ring-primary">
+                    <div
+                        class="relative w-full aspect-[1/1.1] overflow-hidden rounded-2xl bg-gradient-to-b from-[#3b2d4a]/50 to-transparent flex items-center justify-center">
+                        <div
+                            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <!-- Placeholder for 3D Avatar -->
+                        <div class="w-[80%] h-[80%] bg-center bg-contain bg-no-repeat transition-transform duration-500 group-hover:scale-110 group-hover:animate-float"
+                            data-alt="3D avatar illustration of a relaxed person with a coffee mug and cozy sweater floating"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDeHYRtBLwDL5ia6ljOZOzry9Y9_HQUPtbJQl7H7jAuWtFYisUdnYJU1pf4napspArmCiEUjrBcvDfZ56b_khHVLIEncoPRhJ-Qx0A79jniNY5M6KdtEk6x_ne_mVhTKi3OYb15Nnpl70nkayKTLcu628Vp_1XlkMhdJe63OOSNhW_KLarxowT-7vXZ6dpZrcrnhSMt1JnE_h_Pr73bqljmBf7SGB7kp7yhZBuLRzDdpYqELkafenP1ebYfLo41b0ooLhhSyiy4Gre3');">
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col gap-1">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-lg font-bold text-white group-hover:text-primary transition-colors">The
+                                Homebody</span>
+                            <div
+                                class="size-6 rounded-full border-2 border-white/20 flex items-center justify-center group-hover:border-primary transition-colors">
+                                <div
+                                    class="size-3 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-sm text-[#b195c6] leading-relaxed">Cozy comforts and home goods.</span>
+                    </div>
+                </button>
+            </div>
+            <!-- Footer / Action Area -->
+            <div
+                class="flex flex-col-reverse sm:flex-row items-center justify-end gap-4 mt-4 pt-8 border-t border-white/5">
+                <button
+                    class="w-full sm:w-auto px-8 py-4 rounded-xl text-white font-semibold hover:bg-white/5 transition-colors text-sm tracking-wide">
+                    Back
+                </button>
+                <button onclick="window.location.href='index.html'"
+                    class="w-full sm:w-auto group relative overflow-hidden px-10 py-4 rounded-xl bg-primary text-white font-bold text-sm tracking-wide shadow-lg shadow-primary/30 transition-all hover:scale-105 active:scale-95">
+                    <span class="relative z-10 flex items-center justify-center gap-2">
+                        Continue
+                        <span
+                            class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </span>
+                    <div
+                        class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    </div>
+                </button>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

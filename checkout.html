@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Checkout &amp; Security Vault - Urban Concierge</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#962ce2",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#1a1121",
+                        "surface-dark": "#281b32",
+                        "surface-border": "#382546",
+                        "silver-text": "#e2e8f0",
+                        "silver-muted": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                    },
+                    backgroundImage: {
+                        'metallic-gradient': 'linear-gradient(145deg, #2d1f3a, #1a1121)',
+                        'silver-sheen': 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%)',
+                    },
+                    keyframes: {
+                        pulseSlow: {
+                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulseSlow 3s infinite ease-in-out',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(40, 27, 50, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .haptic-btn {
+            background: linear-gradient(90deg, #962ce2 0%, #7e22ce 100%);
+            box-shadow: 0 0 20px rgba(150, 44, 226, 0.4);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .haptic-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 0 10px rgba(150, 44, 226, 0.2);
+        }
+
+        .custom-radio:checked+div {
+            border-color: #962ce2;
+            background-color: rgba(150, 44, 226, 0.1);
+        }
+
+        .custom-radio:checked+div .radio-indicator {
+            background-color: #962ce2;
+            border-color: #962ce2;
+        }
+
+        /* Metallic shine effect for silver theme interpretation */
+        .text-silver-gradient {
+            background: linear-gradient(to bottom, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-silver-text antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-primary selection:text-white">
+    <!-- Top Navigation -->
+    <header
+        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-surface-border px-6 lg:px-10 py-4 bg-background-dark/80 backdrop-blur sticky top-0 z-50">
+        <a href="index.html" class="flex items-center gap-4 text-white">
+            <div class="size-8 text-primary">
+                <span class="material-symbols-outlined !text-3xl">diamond</span>
+            </div>
+            <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">URBAN CONCIERGE
+            </h2>
+        </a>
+        <div class="flex items-center justify-end gap-6">
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-silver-muted hover:text-white text-sm font-medium transition-colors"
+                    href="custom_request.html">Concierge</a>
+                <a class="text-silver-muted hover:text-white text-sm font-medium transition-colors" href="#">Vault</a>
+                <a class="text-silver-muted hover:text-white text-sm font-medium transition-colors" href="#">Support</a>
+            </nav>
+            <div class="flex items-center gap-3 pl-6 border-l border-surface-border">
+                <div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border border-surface-border"
+                    data-alt="User profile avatar abstract"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDfQDSLv0os2ODFqYp2IgbP6vE8n9h1zK9WkvSm8a08cY1FCQg7-DkH7rIEUYZvJMyiHqjMaKbz6sWa7ISvFZV9Por0e0no_hJmVycmS3oGLHaG3Xhl4NaHO7iRfRhXZWpMmBrVY243N_YN2yvWwQsb9PfxoINo1_83Hw8xfisyAQdRD9Z5VuqsQC8KE_2Li3fqd7U8fVgMKAblarOrrOAc23ZEuxjcUNX0y9EuZcAIoYTZJ__qo42NJ0aTMWqaGatwxdMuWHBH88vm");'>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-1 flex flex-col layout-container max-w-[1200px] mx-auto w-full px-4 lg:px-8 py-8 lg:py-12">
+        <!-- Breadcrumbs -->
+        <div class="flex flex-wrap gap-2 px-2 pb-6">
+            <a class="text-silver-muted hover:text-primary transition-colors text-sm font-medium leading-normal"
+                href="#">Services</a>
+            <span class="text-surface-border text-sm font-medium leading-normal">/</span>
+            <a class="text-silver-muted hover:text-primary transition-colors text-sm font-medium leading-normal"
+                href="#">Booking</a>
+            <span class="text-surface-border text-sm font-medium leading-normal">/</span>
+            <span class="text-white text-sm font-medium leading-normal">Secure Checkout</span>
+        </div>
+        <!-- Page Heading & Secure Indicator -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 px-2 mb-10">
+            <div class="flex flex-col gap-2">
+                <h1
+                    class="text-white text-4xl lg:text-5xl font-black leading-tight tracking-tight text-silver-gradient">
+                    Secure Vault
+                </h1>
+                <p class="text-silver-muted text-lg font-light">Encrypted Transaction Gateway</p>
+            </div>
+            <div class="flex items-center gap-3 bg-surface-dark border border-surface-border rounded-full px-4 py-2">
+                <span class="material-symbols-outlined text-primary animate-pulse-slow">shield_lock</span>
+                <div class="flex flex-col">
+                    <span class="text-[10px] uppercase tracking-wider text-silver-muted font-bold">Security
+                        Status</span>
+                    <span class="text-xs text-emerald-400 font-medium">256-bit Encrypted Active</span>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <!-- Left Column: Payment Methods -->
+            <div class="lg:col-span-7 flex flex-col gap-8">
+                <!-- Payment Grid -->
+                <section class="glass-card rounded-xl p-6 lg:p-8">
+                    <h3 class="text-white text-lg font-bold mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-silver-muted">payments</span>
+                        Select Payment Method
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                        <!-- Card Option -->
+                        <label class="cursor-pointer group relative">
+                            <input checked="" class="custom-radio sr-only" name="payment_method" type="radio" />
+                            <div
+                                class="flex flex-col gap-3 rounded-lg border border-surface-border bg-background-dark/50 p-4 h-full hover:border-primary/50 transition-all duration-300">
+                                <div class="flex justify-between items-start">
+                                    <span
+                                        class="material-symbols-outlined text-white group-hover:text-primary transition-colors">credit_card</span>
+                                    <div class="radio-indicator size-4 rounded-full border border-silver-muted/50">
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Credit Card</h4>
+                                    <p class="text-xs text-silver-muted mt-1">Instant processing</p>
+                                </div>
+                            </div>
+                        </label>
+                        <!-- Crypto Option -->
+                        <label class="cursor-pointer group relative">
+                            <input class="custom-radio sr-only" name="payment_method" type="radio" />
+                            <div
+                                class="flex flex-col gap-3 rounded-lg border border-surface-border bg-background-dark/50 p-4 h-full hover:border-primary/50 transition-all duration-300">
+                                <div class="flex justify-between items-start">
+                                    <span
+                                        class="material-symbols-outlined text-white group-hover:text-primary transition-colors">currency_bitcoin</span>
+                                    <div class="radio-indicator size-4 rounded-full border border-silver-muted/50">
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Crypto</h4>
+                                    <p class="text-xs text-silver-muted mt-1">BTC, ETH, USDC</p>
+                                </div>
+                            </div>
+                        </label>
+                        <!-- UPI Option -->
+                        <label class="cursor-pointer group relative">
+                            <input class="custom-radio sr-only" name="payment_method" type="radio" />
+                            <div
+                                class="flex flex-col gap-3 rounded-lg border border-surface-border bg-background-dark/50 p-4 h-full hover:border-primary/50 transition-all duration-300">
+                                <div class="flex justify-between items-start">
+                                    <span
+                                        class="material-symbols-outlined text-white group-hover:text-primary transition-colors">account_balance_wallet</span>
+                                    <div class="radio-indicator size-4 rounded-full border border-silver-muted/50">
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Wallet / UPI</h4>
+                                    <p class="text-xs text-silver-muted mt-1">Direct transfer</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <!-- Dynamic Input Fields -->
+                    <div class="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                        <div>
+                            <label
+                                class="block text-xs font-medium text-silver-muted uppercase tracking-wider mb-2">Card
+                                Information</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-silver-muted text-lg">credit_card</span>
+                                </div>
+                                <input
+                                    class="block w-full pl-10 bg-background-dark/50 border-0 border-b border-surface-border text-white focus:ring-0 focus:border-primary placeholder-surface-border/50 transition-colors py-3"
+                                    placeholder="0000 0000 0000 0000" type="text" />
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-silver-muted text-xl"
+                                        title="Visa">payments</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label
+                                    class="block text-xs font-medium text-silver-muted uppercase tracking-wider mb-2">Expiration</label>
+                                <input
+                                    class="block w-full bg-background-dark/50 border-0 border-b border-surface-border text-white focus:ring-0 focus:border-primary placeholder-surface-border/50 transition-colors py-3"
+                                    placeholder="MM / YY" type="text" />
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-medium text-silver-muted uppercase tracking-wider mb-2">CVC
+                                    / Security Code</label>
+                                <div class="relative">
+                                    <input
+                                        class="block w-full bg-background-dark/50 border-0 border-b border-surface-border text-white focus:ring-0 focus:border-primary placeholder-surface-border/50 transition-colors py-3"
+                                        placeholder="123" type="text" />
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        <span class="material-symbols-outlined text-silver-muted text-lg">help</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-medium text-silver-muted uppercase tracking-wider mb-2">Cardholder
+                                Name</label>
+                            <input
+                                class="block w-full bg-background-dark/50 border-0 border-b border-surface-border text-white focus:ring-0 focus:border-primary placeholder-surface-border/50 transition-colors py-3"
+                                placeholder="NAME ON CARD" type="text" />
+                        </div>
+                    </div>
+                </section>
+                <!-- Trust Badges -->
+                <div
+                    class="flex items-center justify-center gap-8 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-2xl">verified_user</span>
+                        <span class="text-xs font-bold">PCI Compliant</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-2xl">lock</span>
+                        <span class="text-xs font-bold">SSL Secure</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Summary & Action -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <div class="glass-card rounded-xl p-6 lg:p-8 sticky top-28">
+                    <h3 class="text-white text-lg font-bold mb-6 flex items-center justify-between">
+                        Order Summary
+                        <span
+                            class="text-xs font-normal text-silver-muted bg-surface-dark px-2 py-1 rounded border border-surface-border">#ORD-9921</span>
+                    </h3>
+                    <!-- Line Items -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center py-2 border-b border-surface-border/30">
+                            <div>
+                                <p class="text-white font-medium">Concierge Service</p>
+                                <p class="text-xs text-silver-muted">Priority Handling</p>
+                            </div>
+                            <p class="text-white font-medium">$85.00</p>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-surface-border/30">
+                            <div>
+                                <p class="text-white font-medium">Hyperlocal Logistics</p>
+                                <p class="text-xs text-silver-muted">Manhattan Zone 1</p>
+                            </div>
+                            <p class="text-white font-medium">$40.00</p>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-surface-border/30">
+                            <div>
+                                <p class="text-white font-medium">Insurance</p>
+                                <p class="text-xs text-silver-muted">Full Coverage</p>
+                            </div>
+                            <p class="text-white font-medium">$20.00</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4">
+                            <p class="text-silver-muted text-sm">Total Due</p>
+                            <p class="text-3xl font-black text-white tracking-tight">$145.00</p>
+                        </div>
+                    </div>
+                    <!-- Visual Map Placeholder -->
+                    <div
+                        class="relative w-full h-32 rounded-lg overflow-hidden mb-6 border border-surface-border group">
+                        <div class="absolute inset-0 bg-black/40 z-10 group-hover:bg-black/20 transition-all"></div>
+                        <div class="absolute inset-0 flex items-center justify-center z-20">
+                            <div
+                                class="bg-black/70 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium text-white flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm text-primary">near_me</span>
+                                Zone 1 Delivery
+                            </div>
+                        </div>
+                        <div class="w-full h-full bg-cover bg-center grayscale opacity-60"
+                            data-alt="Dark map of urban city grid" data-location="New York City"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBs18SKjwmZDxRdWVvrPwex64xVV3yFBOmZ9vzQonxkLYsBZJ6lwN60owahnlLta7LuUbAVYD6Kj-LWp9EVj2c1p16yBMviAhSXpDCS3u2-VDNclrCYz8fgM2oSk3WqxRym3SEyj7pYSPnhBxKrJ1FFufNgRBXZCEYJDhGpdwDllaA599TIRf3mIAbfV6T4bM39JrXV0tGLmjsX4oAhMocr8pGGGY1WZ-uivlIloMpRB4L-91VWGTKbwLeq2uG2AptYjtSUmVGQkmFj");'>
+                        </div>
+                    </div>
+                    <!-- Main Action Button -->
+                    <button onclick="window.location.href='tracking.html'"
+                        class="haptic-btn w-full rounded-lg py-4 px-6 flex items-center justify-between group relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        </div>
+                        <span class="text-white font-bold text-lg tracking-wide relative z-10">CONFIRM PAYMENT</span>
+                        <div
+                            class="bg-white/20 rounded-full p-2 relative z-10 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-white">arrow_forward</span>
+                        </div>
+                    </button>
+                    <p class="text-center text-xs text-silver-muted mt-4 flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-sm">lock</span>
+                        Payments processed securely via Stripe
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="border-t border-surface-border mt-auto py-8 bg-background-dark">
+        <div
+            class="layout-container max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-silver-muted text-sm">© 2024 Urban Concierge. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a class="text-silver-muted hover:text-white text-sm transition-colors" href="#">Privacy Policy</a>
+                <a class="text-silver-muted hover:text-white text-sm transition-colors" href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

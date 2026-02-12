@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Concierge - Custom Task</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#962ce2",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#1a1121",
+                        "card-dark": "#2d1f36",
+                        "card-hover": "#382546",
+                        "text-secondary": "#b195c6",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "neon": "0 0 10px rgba(150, 44, 226, 0.5), 0 0 20px rgba(150, 44, 226, 0.3)",
+                        "neon-hover": "0 0 15px rgba(150, 44, 226, 0.8), 0 0 30px rgba(150, 44, 226, 0.4)",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* CSS for the 3D Cube representation */
+        .cube-container {
+            perspective: 800px;
+            width: 100px;
+            height: 100px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-20deg) rotateY(-30deg);
+            transition: transform 0.5s ease;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(150, 44, 226, 0.1);
+            border: 2px solid #962ce2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 0 15px rgba(150, 44, 226, 0.2) inset;
+        }
+
+        .face-front {
+            transform: rotateY(0deg) translateZ(50px);
+        }
+
+        .face-back {
+            transform: rotateY(180deg) translateZ(50px);
+        }
+
+        .face-right {
+            transform: rotateY(90deg) translateZ(50px);
+        }
+
+        .face-left {
+            transform: rotateY(-90deg) translateZ(50px);
+        }
+
+        .face-top {
+            transform: rotateX(90deg) translateZ(50px);
+            background: rgba(150, 44, 226, 0.3);
+        }
+
+        .face-bottom {
+            transform: rotateX(-90deg) translateZ(50px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1121;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #382546;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #503663;
+        }
+
+        .glass-panel {
+            background: rgba(45, 31, 54, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body
+    class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+    <div class="relative flex h-screen w-full flex-col overflow-hidden">
+        <!-- Header -->
+        <header
+            class="flex shrink-0 items-center justify-between whitespace-nowrap border-b border-solid border-white/10 bg-background-dark px-6 py-3 lg:px-10 z-20">
+            <div class="flex items-center gap-4 text-white">
+                <div class="size-8 flex items-center justify-center bg-primary rounded-lg shadow-neon">
+                    <span class="material-symbols-outlined text-white text-xl">deployed_code</span>
+                </div>
+                <h2 class="text-white text-lg font-bold leading-tight tracking-tight">Concierge<span
+                        class="text-primary">.ai</span></h2>
+            </div>
+            <div class="hidden md:flex flex-1 justify-center gap-8">
+                <nav class="flex items-center gap-1 bg-white/5 rounded-full p-1 border border-white/5">
+                    <a class="text-white/70 hover:text-white hover:bg-white/10 px-4 py-1.5 rounded-full text-sm font-medium transition-colors"
+                        href="index.html">Dashboard</a>
+                    <a class="text-white bg-primary shadow-neon px-4 py-1.5 rounded-full text-sm font-medium transition-all"
+                        href="custom_request.html">Request</a>
+                    <a class="text-white/70 hover:text-white hover:bg-white/10 px-4 py-1.5 rounded-full text-sm font-medium transition-colors"
+                        href="order_history.html">Wallet</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex flex-col items-end hidden sm:flex">
+                    <span class="text-xs font-medium text-text-secondary">Balance</span>
+                    <span class="text-sm font-bold text-white">$2,450.00</span>
+                </div>
+                <button class="relative size-10 rounded-full overflow-hidden border-2 border-primary shadow-neon">
+                    <img alt="User Profile" class="w-full h-full object-cover"
+                        data-alt="Close up portrait of a young man smiling"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEjyhhZJSrH5bc1uP_XTnrfVd2tweIzVTH8rN7Ge68faoAY9PZEpMDbCw6-fEp3oV75H_nFowDKEEDVDqkqjL-cMlUOmtlPqdp8W8ObAO9Do5epCKHh2tL24UYSQHuRZuMvqd6fIHQlj-ljoT2g515txCeVNwY4-fjyZnUWxJAiDDGinXAhMvrpcYBmCtX3l9OP71Ivti3WQ0LGnFtLrL-lZFDKrCXKML0ImnNJQQNJCmjjg6e-xtXFI8ttQGSwJr25HDZAxOKGUgd" />
+                </button>
+            </div>
+        </header>
+        <!-- Main Content Layout -->
+        <main class="flex-1 flex overflow-hidden">
+            <!-- Left Column: Timeline Builder -->
+            <aside
+                class="w-full lg:w-[450px] flex flex-col border-r border-white/10 bg-[#120b17] overflow-y-auto shrink-0 relative z-10">
+                <!-- Action Blocks Toolbox -->
+                <div class="p-6 pb-2 border-b border-white/5 bg-background-dark sticky top-0 z-20">
+                    <h3 class="text-xs font-bold text-text-secondary uppercase tracking-widest mb-4">Action Blocks</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <div
+                            class="group cursor-grab active:cursor-grabbing flex items-center gap-2 rounded-lg bg-card-dark hover:bg-primary/20 border border-white/5 hover:border-primary/50 px-3 py-2 transition-all">
+                            <span class="material-symbols-outlined text-primary text-[20px]">package_2</span>
+                            <span class="text-sm font-medium">Pick Up</span>
+                        </div>
+                        <div
+                            class="group cursor-grab active:cursor-grabbing flex items-center gap-2 rounded-lg bg-card-dark hover:bg-primary/20 border border-white/5 hover:border-primary/50 px-3 py-2 transition-all">
+                            <span class="material-symbols-outlined text-emerald-400 text-[20px]">credit_card</span>
+                            <span class="text-sm font-medium">Purchase</span>
+                        </div>
+                        <div
+                            class="group cursor-grab active:cursor-grabbing flex items-center gap-2 rounded-lg bg-card-dark hover:bg-primary/20 border border-white/5 hover:border-primary/50 px-3 py-2 transition-all">
+                            <span class="material-symbols-outlined text-amber-400 text-[20px]">signature</span>
+                            <span class="text-sm font-medium">Sign</span>
+                        </div>
+                        <div
+                            class="group cursor-grab active:cursor-grabbing flex items-center gap-2 rounded-lg bg-card-dark hover:bg-primary/20 border border-white/5 hover:border-primary/50 px-3 py-2 transition-all">
+                            <span class="material-symbols-outlined text-blue-400 text-[20px]">timer</span>
+                            <span class="text-sm font-medium">Wait</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Timeline -->
+                <div class="flex-1 p-6 relative">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-[39px] top-6 bottom-6 w-[2px] bg-[#382546]"></div>
+                    <!-- Start Point -->
+                    <div class="relative grid grid-cols-[30px_1fr] gap-x-4 mb-6 group">
+                        <div class="flex flex-col items-center z-10">
+                            <div
+                                class="size-8 rounded-full bg-card-dark border-2 border-primary flex items-center justify-center shadow-neon">
+                                <span class="material-symbols-outlined text-white text-xs">my_location</span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-card-dark border border-white/5 rounded-xl p-4 transition-all hover:bg-card-hover group-hover:border-primary/30">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider">Start</span>
+                                <button class="text-text-secondary hover:text-white"><span
+                                        class="material-symbols-outlined text-sm">edit</span></button>
+                            </div>
+                            <p class="text-white font-medium">404 Urban Lofts</p>
+                            <p class="text-text-secondary text-xs mt-1">Lobby, Concierge Desk</p>
+                        </div>
+                    </div>
+                    <!-- Action 1 (Drop Zone style) -->
+                    <div
+                        class="relative grid grid-cols-[30px_1fr] gap-x-4 mb-2 opacity-50 hover:opacity-100 transition-opacity">
+                        <div class="flex flex-col items-center z-10 pt-4">
+                            <div class="size-2 bg-text-secondary rounded-full"></div>
+                        </div>
+                        <div
+                            class="border-2 border-dashed border-[#382546] hover:border-primary/50 hover:bg-primary/5 rounded-xl p-3 flex items-center justify-center gap-2 cursor-pointer transition-colors h-16">
+                            <span class="material-symbols-outlined text-text-secondary">add_circle</span>
+                            <span class="text-text-secondary text-sm font-medium">Drag Action Block Here</span>
+                        </div>
+                    </div>
+                    <!-- Connected Action -->
+                    <div class="relative grid grid-cols-[30px_1fr] gap-x-4 mb-6 mt-4">
+                        <div class="flex flex-col items-center z-10 pt-1">
+                            <div
+                                class="size-6 rounded-full bg-[#1b1221] border border-emerald-500/50 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-emerald-400 text-[14px]">credit_card</span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-card-dark border border-white/5 rounded-xl p-3 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-white font-medium">Buy Coffee</p>
+                                <p class="text-xs text-text-secondary">Est. $15.00</p>
+                            </div>
+                            <span class="text-xs text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Auto-pay</span>
+                        </div>
+                    </div>
+                    <!-- Destination -->
+                    <div class="relative grid grid-cols-[30px_1fr] gap-x-4 mt-8">
+                        <div class="flex flex-col items-center z-10">
+                            <div
+                                class="size-8 rounded-full bg-white text-background-dark flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                                <span class="material-symbols-outlined text-lg">flag</span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-card-dark border border-white/5 rounded-xl p-4 group cursor-pointer hover:border-primary/50 transition-all">
+                            <div class="flex justify-between items-start mb-1">
+                                <span
+                                    class="text-xs font-bold text-text-secondary uppercase tracking-wider">Destination</span>
+                            </div>
+                            <p class="text-text-secondary italic">Select Drop-off location...</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <!-- Right Column: AI Input & Visualization -->
+            <section class="flex-1 flex flex-col relative bg-background-dark">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-20 pointer-events-none"
+                    style="background-image: radial-gradient(#382546 1px, transparent 1px); background-size: 32px 32px;">
+                </div>
+                <div class="flex-1 flex flex-col p-6 lg:p-12 max-w-5xl mx-auto w-full z-10">
+                    <!-- Top Info Bar -->
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <h1 class="text-4xl font-black text-white tracking-tight mb-2">Request Anything.</h1>
+                            <p class="text-text-secondary text-lg">Describe your needs naturally. We'll build the
+                                logistics.</p>
+                        </div>
+                        <!-- 3D Cube Visualization -->
+                        <div class="hidden lg:block relative group">
+                            <div class="cube-container">
+                                <div class="cube">
+                                    <div class="cube-face face-front">LOGIC</div>
+                                    <div class="cube-face face-back"></div>
+                                    <div class="cube-face face-right"></div>
+                                    <div class="cube-face face-left"></div>
+                                    <div class="cube-face face-top"></div>
+                                    <div class="cube-face face-bottom"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-primary/20 blur-xl rounded-full">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Input Area -->
+                    <div class="flex-1 relative flex flex-col min-h-[300px]">
+                        <div
+                            class="glass-panel rounded-2xl p-1 flex-1 flex flex-col shadow-2xl relative overflow-hidden group focus-within:ring-2 ring-primary/50 transition-all">
+                            <!-- Glowing border effect -->
+                            <div
+                                class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity pointer-events-none">
+                            </div>
+                            <textarea
+                                class="w-full h-full bg-[#1b1221]/80 text-white placeholder-text-secondary/50 border-none rounded-xl p-6 text-xl lg:text-2xl leading-relaxed resize-none focus:ring-0 font-medium"
+                                placeholder="e.g. Pick up my dry cleaning from 5th Ave, then grab a latte on the way back. Oh, and I need a signature for the package delivery at the front desk..."></textarea>
+                            <!-- AI Floating Toolbar -->
+                            <div class="absolute bottom-6 right-6 flex items-center gap-3">
+                                <div
+                                    class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#962ce2]/10 border border-[#962ce2]/30 text-[#d4acf5] text-xs font-semibold uppercase tracking-wider animate-pulse">
+                                    <span class="material-symbols-outlined text-sm">auto_awesome</span>
+                                    AI Analyzing...
+                                </div>
+                                <button
+                                    class="size-12 rounded-full bg-primary text-white flex items-center justify-center shadow-neon hover:scale-105 active:scale-95 transition-transform">
+                                    <span class="material-symbols-outlined">arrow_upward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- AI Suggestions -->
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-[#2d1f36] border border-primary/30 p-4 rounded-xl relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-xs font-bold text-white uppercase flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm text-primary">add_location</span>
+                                    Detected Stop
+                                </span>
+                                <button class="text-primary hover:text-white transition-colors"><span
+                                        class="material-symbols-outlined text-sm">add</span></button>
+                            </div>
+                            <p class="text-sm text-white/90">Dry Cleaners (5th Ave)</p>
+                            <p class="text-xs text-text-secondary mt-1">~1.2 miles away</p>
+                        </div>
+                        <div
+                            class="bg-[#2d1f36] border border-white/5 hover:border-white/10 p-4 rounded-xl relative overflow-hidden transition-colors cursor-pointer opacity-70 hover:opacity-100">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-xs font-bold text-text-secondary uppercase flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">local_cafe</span> Suggested Item
+                                </span>
+                                <button class="text-text-secondary hover:text-white transition-colors"><span
+                                        class="material-symbols-outlined text-sm">add</span></button>
+                            </div>
+                            <p class="text-sm text-white/90">Add "Latte Purchase"</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Footer Stats -->
+                <div
+                    class="mt-auto border-t border-white/10 bg-[#120b17] p-6 lg:px-12 flex flex-wrap items-center justify-between gap-6 z-20">
+                    <div class="flex items-center gap-8">
+                        <div>
+                            <p class="text-xs text-text-secondary font-medium uppercase tracking-wider">Est. Time</p>
+                            <p class="text-xl font-bold text-white">45 <span
+                                    class="text-sm font-normal text-text-secondary">min</span></p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-text-secondary font-medium uppercase tracking-wider">Distance</p>
+                            <p class="text-xl font-bold text-white">3.2 <span
+                                    class="text-sm font-normal text-text-secondary">mi</span></p>
+                        </div>
+                        <div class="h-8 w-px bg-white/10 hidden md:block"></div>
+                        <div class="hidden md:block">
+                            <p class="text-xs text-text-secondary font-medium uppercase tracking-wider">Est. Cost</p>
+                            <p class="text-xl font-bold text-primary">$24.50</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 w-full md:w-auto">
+                        <div class="md:hidden flex-1">
+                            <p class="text-xs text-text-secondary font-medium uppercase tracking-wider">Total</p>
+                            <p class="text-xl font-bold text-primary">$24.50</p>
+                        </div>
+                        <button
+                            class="flex-1 md:flex-none h-12 px-8 bg-primary hover:bg-[#8525ca] text-white font-bold rounded-lg shadow-neon hover:shadow-neon-hover transition-all flex items-center justify-center gap-2">
+                            <span>Dispatch Runner</span>
+                            <span class="material-symbols-outlined text-sm">rocket_launch</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        // Simple script to rotate the cube on mousemove for effect
+        const container = document.querySelector('.cube-container');
+        const cube = document.querySelector('.cube');
+        if (container && cube) {
+            document.addEventListener('mousemove', (e) => {
+                const x = (window.innerWidth / 2 - e.pageX) / 20;
+                const y = (window.innerHeight / 2 - e.pageY) / 20;
+                cube.style.transform = `rotateX(${-20 + y}deg) rotateY(${-30 + x}deg)`;
+            });
+        }
+    </script>
+</body>
+
+</html>

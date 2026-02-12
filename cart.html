@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Smart Cart &amp; Upsell Page</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Theme Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#962ce2",
+            "primary-dark": "#7a23b8",
+            "background-light": "#f7f6f8",
+            "background-dark": "#1a1121",
+            "surface-dark": "#2d2136",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            'glow': '0 0 20px -5px rgba(150, 44, 226, 0.6)',
+            'neumorphic-dark': '5px 5px 10px #130d18, -5px -5px 10px #352342',
+            'neumorphic-btn': '3px 3px 6px #24182b, -3px -3px 6px #4c3259',
+            'neumorphic-inset': 'inset 2px 2px 5px #160e1c, inset -2px -2px 5px #442c50',
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for the drawer */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Shimmer animation for the liquid progress bar */
+    @keyframes liquid-flow {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .liquid-gradient {
+      background-size: 200% 200%;
+      animation: liquid-flow 3s ease infinite;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background-dark text-white font-display overflow-hidden antialiased selection:bg-primary selection:text-white">
+  <!-- Background Layer: Simulated City Night -->
+  <div class="fixed inset-0 w-full h-full z-0">
+    <img alt="City Night Background" class="w-full h-full object-cover blur-sm opacity-60"
+      data-alt="Blurred abstract city night lights with bokeh effect"
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOYvHTpRuIdSYg8HzvVZoFUw_VzoepZd-GJB78NHXDkltMGxnIEhs7gkyeAs50KGwV33-AODR1F2dDmZvG324nKCAB08xMqo-fp3wZNCJivz9sisfKLwCV-4yTFXlOgSFtQuaV9crRYwCw5y0GQWNlSGVzn-nvefyckQRRkf259kPQ8vph9AVVXpF4if7YeulEmvqvHTF8bjvbDwI_x6EthFvFl_9J_KYJcP0iZV4QZ7mtepc7bk--7LGsQusTEkEJgJ_bNqh6eKxk" />
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+  <!-- Main App Mock Overlay (to show context behind the drawer) -->
+  <div class="relative z-10 w-full h-screen p-10 hidden md:block opacity-30 pointer-events-none">
+    <h1 class="text-4xl font-bold mb-4">Dashboard</h1>
+    <div class="grid grid-cols-3 gap-6">
+      <div class="h-64 bg-surface-dark rounded-xl"></div>
+      <div class="h-64 bg-surface-dark rounded-xl"></div>
+      <div class="h-64 bg-surface-dark rounded-xl"></div>
+    </div>
+  </div>
+  <!-- Slide-out Cart Drawer -->
+  <div
+    class="fixed inset-y-0 right-0 w-full md:w-[480px] bg-[#1a1121]/95 backdrop-blur-xl border-l border-white/10 shadow-2xl z-50 flex flex-col transform transition-transform duration-300 ease-in-out">
+    <!-- Header -->
+    <header class="flex items-center justify-between px-6 py-5 border-b border-white/5 shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="p-2 rounded-full bg-surface-dark text-primary">
+          <span class="material-symbols-outlined text-xl">shopping_bag</span>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold leading-tight">Your Order</h2>
+          <p class="text-xs text-gray-400 font-medium">3 Items from Downtown</p>
+        </div>
+      </div>
+      <button onclick="window.location.href='marketplace.html'"
+        class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-dark text-gray-400 hover:text-white hover:bg-white/10 transition-colors shadow-neumorphic-btn">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <!-- Scrollable Content Area -->
+    <div class="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide">
+      <!-- Incentive: Progress Bar -->
+      <div class="px-6 pt-6 pb-2">
+        <div class="flex flex-col gap-3">
+          <div class="flex justify-between items-end">
+            <p class="text-white text-sm font-semibold tracking-wide"><span class="text-primary">$12.50</span> away from
+              Free Delivery</p>
+            <span class="text-xs font-bold text-gray-400">75%</span>
+          </div>
+          <!-- Liquid Progress Bar -->
+          <div class="h-3 w-full bg-surface-dark rounded-full overflow-hidden shadow-inner">
+            <div
+              class="h-full rounded-full bg-gradient-to-r from-primary via-[#b95df7] to-primary liquid-gradient shadow-[0_0_10px_rgba(150,44,226,0.8)]"
+              style="width: 75%;"></div>
+          </div>
+          <p class="text-xs text-gray-400 text-right">Add more items to unlock priority shipping</p>
+        </div>
+      </div>
+      <!-- Incentive: Sustainability Meter -->
+      <div class="px-6 py-4">
+        <div
+          class="flex items-center gap-4 p-4 rounded-xl border border-white/5 bg-gradient-to-br from-surface-dark to-[#241a2e] shadow-neumorphic-dark relative overflow-hidden group">
+          <!-- Glow effect behind -->
+          <div
+            class="absolute -right-10 -top-10 w-24 h-24 bg-green-500/10 rounded-full blur-2xl group-hover:bg-green-500/20 transition-all duration-500">
+          </div>
+          <div
+            class="relative w-12 h-12 flex items-center justify-center rounded-full border-2 border-green-500/30 text-green-400">
+            <span class="material-symbols-outlined">eco</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-1">
+            <p class="text-gray-400 text-xs font-medium uppercase tracking-wider">Sustainability Score</p>
+            <div class="flex items-baseline gap-2">
+              <p class="text-white text-lg font-bold">1.2kg CO2</p>
+              <p
+                class="text-xs text-green-400 font-medium bg-green-900/30 px-2 py-0.5 rounded-full border border-green-500/20">
+                Saved</p>
+            </div>
+            <p class="text-gray-500 text-xs">🌱 High Efficiency Route selected</p>
+          </div>
+        </div>
+      </div>
+      <!-- Cart Items List -->
+      <div class="flex flex-col gap-1 px-6 pb-6">
+        <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 mt-2">In Your Cart</h3>
+        <!-- Item 1 -->
+        <div
+          class="group flex gap-4 p-4 rounded-xl bg-surface-dark/40 hover:bg-surface-dark/70 border border-transparent hover:border-white/5 transition-all duration-200">
+          <div class="relative shrink-0">
+            <div class="bg-center bg-no-repeat bg-cover rounded-lg size-[70px] shadow-lg"
+              data-alt="Golden brown artisan sourdough bread loaf"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLS8agdRVvfXQDo45lXNOZZrgyC2wD2KXdJaTXY0bsDOysHaWBUtZcSNPoxZaS98jos3ByXESSCHimQ_r-izl3daO_YIAeltwN7hKKW6P39-3Rx8o_vsmxvNx-7PrH-EDmnno2HbNL68WdzP4Y1s-KpwwoIojS3sL5yGAtTJKJfyXVGmiL4p73njDI_yeMjkIRgyGC7WuSeaoeg-o5l07uurGBgfuAqcDi-7WQgAMBjyR2KhhUqqTW0YWvRBouGTySHVS3r5hugtIM");'>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-white text-base font-semibold leading-tight">Artisan Sourdough</p>
+                <p class="text-gray-400 text-xs mt-1">Freshly baked this morning</p>
+              </div>
+              <p class="text-white font-medium">$8.00</p>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <button
+                class="text-xs text-gray-500 hover:text-red-400 underline decoration-dotted underline-offset-2">Remove</button>
+              <!-- Neumorphic Stepper -->
+              <div class="flex items-center gap-3 bg-[#24182b] rounded-lg p-1 shadow-neumorphic-inset">
+                <button
+                  class="size-6 flex items-center justify-center rounded bg-[#382546] text-white shadow-neumorphic-btn hover:text-primary active:shadow-neumorphic-inset transition-all">
+                  <span class="material-symbols-outlined text-sm font-bold">remove</span>
+                </button>
+                <span class="text-sm font-semibold w-4 text-center">1</span>
+                <button
+                  class="size-6 flex items-center justify-center rounded bg-[#382546] text-white shadow-neumorphic-btn hover:text-primary active:shadow-neumorphic-inset transition-all">
+                  <span class="material-symbols-outlined text-sm font-bold">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div
+          class="group flex gap-4 p-4 rounded-xl bg-surface-dark/40 hover:bg-surface-dark/70 border border-transparent hover:border-white/5 transition-all duration-200">
+          <div class="relative shrink-0">
+            <div class="bg-center bg-no-repeat bg-cover rounded-lg size-[70px] shadow-lg"
+              data-alt="Bottle of cold brew coffee concentrate on dark background"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDiyrtJapTylaD-hQ0eGTR0F8A0GZn3Vz7lNNBzO5GkhNVXwQjvTcl7hMo4RdltoJpOtURXMSgSxoVWcT8QnfglPBcRSsos-YlMbdfzK-5zYWWH5XvV_GeUE9TgZCUN3jbiRCytNpXepcv2VaWNjbdpFv11piutH-VevxY9yxyDx-ZKbS3FnXgV92zzJqHrJeSFn7aNRIZPAtV3wb_hWUztApv0bBG2BELYB7LSlUzeCrEQDJ0l1syQletmaj99uyYOWAjDgAfB9vOo");'>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-white text-base font-semibold leading-tight">Cold Brew Concentrate</p>
+                <p class="text-gray-400 text-xs mt-1">Single origin, 1L</p>
+              </div>
+              <p class="text-white font-medium">$24.00</p>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <button
+                class="text-xs text-gray-500 hover:text-red-400 underline decoration-dotted underline-offset-2">Remove</button>
+              <!-- Neumorphic Stepper -->
+              <div class="flex items-center gap-3 bg-[#24182b] rounded-lg p-1 shadow-neumorphic-inset">
+                <button
+                  class="size-6 flex items-center justify-center rounded bg-[#382546] text-white shadow-neumorphic-btn hover:text-primary active:shadow-neumorphic-inset transition-all">
+                  <span class="material-symbols-outlined text-sm font-bold">remove</span>
+                </button>
+                <span class="text-sm font-semibold w-4 text-center">2</span>
+                <button
+                  class="size-6 flex items-center justify-center rounded bg-[#382546] text-white shadow-neumorphic-btn hover:text-primary active:shadow-neumorphic-inset transition-all">
+                  <span class="material-symbols-outlined text-sm font-bold">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Upsell Carousel -->
+      <div class="pl-6 pb-8 border-t border-white/5">
+        <div class="flex items-center justify-between pr-6 py-4">
+          <h3 class="text-sm font-bold text-white">People in Downtown also bought</h3>
+          <div class="flex gap-1">
+            <button class="text-gray-500 hover:text-white"><span
+                class="material-symbols-outlined text-lg">arrow_back</span></button>
+            <button class="text-gray-500 hover:text-white"><span
+                class="material-symbols-outlined text-lg">arrow_forward</span></button>
+          </div>
+        </div>
+        <div class="flex gap-4 overflow-x-auto pb-4 pr-6 scrollbar-hide snap-x">
+          <!-- Upsell Card 1 -->
+          <div
+            class="snap-start min-w-[140px] p-3 rounded-xl bg-surface-dark border border-white/5 flex flex-col gap-2 hover:border-primary/50 transition-colors group cursor-pointer">
+            <div class="aspect-square rounded-lg bg-cover bg-center relative" data-alt="Carton of oat milk"
+              style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAQTP6dGQRCYcvRH3_-gwgXeSa_C6jlTYwSi3s1rX30feg_WxNr86-6vgfNZItMx3W3OVMk9oTIy5z7C60cV5GHKhQtImXwSZugQo09e7oJCc3fkb0JJf-kS9MT5AwUysnUws-CN5is1CoqydSV5tq-YX6qE6vO6L0eDJUl6sjMqrwlrE9exe2h3t-Z3Q34P2xOS_R9VXQEqA_hRSwlQLWYGSqvFyhAwOHpUu9ZMDSIwJnGsECV5fN-C_995fImiVZK_0rZk2AHAqO1');">
+              <button
+                class="absolute bottom-2 right-2 w-7 h-7 bg-primary rounded-full flex items-center justify-center text-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                <span class="material-symbols-outlined text-sm">add</span>
+              </button>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white truncate">Barista Oat Milk</p>
+              <p class="text-xs text-primary font-bold mt-1">$4.50</p>
+            </div>
+          </div>
+          <!-- Upsell Card 2 -->
+          <div
+            class="snap-start min-w-[140px] p-3 rounded-xl bg-surface-dark border border-white/5 flex flex-col gap-2 hover:border-primary/50 transition-colors group cursor-pointer">
+            <div class="aspect-square rounded-lg bg-cover bg-center relative" data-alt="Fresh ripe avocado"
+              style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-rRUI-82PiZUTwgQdf1WyOJJJ5D33hQRyisEecLnJXEIWe9kWg7r2sqQekOSyCbZDgUccC8SttBxxFev3v-K3pF4tVKarKL4j1_bpuHc5g6oFUwKvJzBX4xjg0B2_THtvNvIpUUzCEpmKsTs-eh0bCHa0W9qNXEJfy1fmkh1c36vduz9hXMAhA17eAqT8pyKDupiJjjGrqGnFGaxLzKTppKSqk3gkhFwxmVyTlLtjjYsO9ODk1Jt2Fpfw31_KEhTR0Z0-sKnaEbmR');">
+              <button
+                class="absolute bottom-2 right-2 w-7 h-7 bg-primary rounded-full flex items-center justify-center text-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                <span class="material-symbols-outlined text-sm">add</span>
+              </button>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white truncate">Hass Avocado</p>
+              <p class="text-xs text-primary font-bold mt-1">$2.00</p>
+            </div>
+          </div>
+          <!-- Upsell Card 3 -->
+          <div
+            class="snap-start min-w-[140px] p-3 rounded-xl bg-surface-dark border border-white/5 flex flex-col gap-2 hover:border-primary/50 transition-colors group cursor-pointer">
+            <div class="aspect-square rounded-lg bg-cover bg-center relative" data-alt="Sparkling water bottle"
+              style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBswvfvy1VrXN7KgwwH-qKvY8epz3XyIV_HxfHXyvdhEy-FiM_TUm2w4ukmhJ32qcr4kgkUxdUy-124hvCgxjXIDTA0pWkWKGytvC6NG1p7PJFLQqbnbypmHVafLODr92WHXPSfl5X3IBQBpvhZsWjeFBV094Fi9TGnsrP9mbiVg6OyoUASrlpfZe0BMlMHv1AVbwJUctZqReXecFJrdZ6fTJdrVgS5QsFlQyFSL2kQUtB-Tx0YcJjboiKYxo5UmlEKUTd-KXT2uB9w');">
+              <button
+                class="absolute bottom-2 right-2 w-7 h-7 bg-primary rounded-full flex items-center justify-center text-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                <span class="material-symbols-outlined text-sm">add</span>
+              </button>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white truncate">Sparkling Water</p>
+              <p class="text-xs text-primary font-bold mt-1">$3.00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Sticky Footer -->
+    <div
+      class="shrink-0 bg-[#160e1c]/90 backdrop-blur-md border-t border-white/10 p-6 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.5)] z-20">
+      <div class="flex flex-col gap-3 mb-6">
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-gray-400">Subtotal</span>
+          <span class="text-white font-medium">$56.00</span>
+        </div>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-gray-400">Delivery</span>
+          <span class="text-white font-medium">$5.00</span>
+        </div>
+        <div class="flex justify-between items-center text-lg font-bold pt-2 border-t border-white/5">
+          <span class="text-white">Total</span>
+          <span class="text-white">$61.00</span>
+        </div>
+      </div>
+      <button onclick="window.location.href='checkout.html'"
+        class="w-full relative group overflow-hidden rounded-lg bg-primary py-4 px-5 text-white shadow-glow transition-all hover:scale-[1.01] hover:shadow-[0_0_30px_rgba(150,44,226,0.6)]">
+        <div
+          class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out">
+        </div>
+        <div class="flex items-center justify-between relative z-10">
+          <span class="font-bold text-base tracking-wide">Proceed to Checkout</span>
+          <span class="bg-white/20 px-2 py-1 rounded text-sm font-semibold">$61.00</span>
+        </div>
+      </button>
+      <p class="text-center text-gray-500 text-[10px] mt-4 flex items-center justify-center gap-1">
+        <span class="material-symbols-outlined text-[12px]">lock</span>
+        Secure 256-bit encrypted checkout
+      </p>
+    </div>
+  </div>
+</body>
+
+</html>
